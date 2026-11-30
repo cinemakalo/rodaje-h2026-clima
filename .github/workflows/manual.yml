@@ -1,9 +1,10 @@
+
 name: Incidencias de carreteras
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: '7,22,37,52 * * * *'
+    - cron: '7,17,27,37,47,57 * * * *'
 
 permissions:
   contents: write
@@ -15,22 +16,63 @@ concurrency:
 jobs:
   actualizar:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
+
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Descargar y procesar incidencias
         run: |
-          curl -fL --max-time 60 "https://www.gencat.cat/transit/opendata/incidenciesRSS.xml" -o /tmp/incidencias.xml
+          curl -fL \
+            --connect-timeout 15 \
+            --max-time 45 \
+            --retry 3 \
+            --retry-delay 5 \
+            --retry-all-errors \
+            --retry-max-time 180 \
+            "https://www.gencat.cat/transit/opendata/incidenciesRSS.xml" \
+            -o /tmp/incidencias.xml
+
           python3 - <<'PY'
           import xml.etree.ElementTree as ET
           import json
+          import os
           from datetime import datetime, timezone
+          from email.utils import parsedate_to_datetime
 
           root = ET.parse("/tmp/incidencias.xml").getroot()
           channel = root.find("channel")
-          assert root.tag == "rss" and channel is not None
+
+          if root.tag != "rss" or channel is None:
+              raise ValueError("RSS no valido")
+
           fecha = channel.findtext("pubDate")
-          assert fecha
+
+          if not fecha:
+              raise ValueError("Fecha de origen no disponible")
+
+          def interpretar_fecha(valor):
+              valor = valor.replace(" CEST", " +0200")
+              valor = valor.replace(" CET", " +0100")
+              return parsedate_to_datetime(valor)
+
+          fecha_nueva = interpretar_fecha(fecha)
+
+          if fecha_nueva.tzinfo is None:
+              raise ValueError("Zona horaria no disponible")
+
+          if os.path.exists("incidencias.json"):
+              with open("incidencias.json", encoding="utf-8") as f:
+                  anterior = json.load(f)
+
+              fecha_anterior = interpretar_fecha(
+                  anterior["fecha_fuente"]
+              )
+
+              if fecha_nueva < fecha_anterior:
+                  raise ValueError(
+                      "La fuente contiene datos anteriores al ultimo informe"
+                  )
 
           datos = {
               "actualizado": datetime.now(timezone.utc).isoformat(),
@@ -42,6 +84,9 @@ jobs:
               titulo = item.findtext("title", "")
               descripcion = item.findtext("description", "")
               via = descripcion.split("|")[0].strip()
+
+              if not titulo.strip() or not via:
+                  raise ValueError("Incidencia incompleta")
 
               if "tallada" in titulo.lower():
                   estado = "rojo"
@@ -55,14 +100,42 @@ jobs:
                   "estado": estado
               })
 
-          with open("incidencias.json", "w", encoding="utf-8") as f:
+          with open("incidencias.tmp", "w", encoding="utf-8") as f:
               json.dump(datos, f, ensure_ascii=False, indent=2)
+
+          os.replace("incidencias.tmp", "incidencias.json")
+
+          print("Fecha de origen:", fecha)
+          print("Incidencias procesadas:", len(datos["incidencias"]))
           PY
 
       - name: Publicar datos
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add incidencias.json
-          git diff --cached --quiet || git commit -m "Actualizar incidencias"
-          git push
+
+          if git diff --cached --quiet; then
+            echo "No hay cambios para publicar"
+            exit 0
+          fi
+
+          git commit -m "Actualizar incidencias"
+
+          for intento in 1 2 3; do
+            if git push origin main; then
+              echo "Datos publicados correctamente"
+              exit 0
+            fi
+
+            if [ "$intento" -eq 3 ]; then
+              break
+            fi
+
+            git pull --rebase origin main
+            sleep 5
+          done
+
+          echo "No se han podido publicar los datos"
+          exit 1
