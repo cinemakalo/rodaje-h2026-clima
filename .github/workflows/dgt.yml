@@ -39,6 +39,7 @@ jobs:
           import xml.etree.ElementTree as ET
           import json
           import os
+          import math
           from datetime import datetime, timezone
 
           root = ET.parse("/tmp/dgt.xml").getroot()
@@ -81,7 +82,6 @@ jobs:
               raise ValueError("Fecha oficial no disponible")
 
           fecha_nueva = fecha(fecha_fuente)
-
           ahora = datetime.now(timezone.utc)
 
           if (fecha_nueva - ahora).total_seconds() > 300:
@@ -100,25 +100,37 @@ jobs:
               "roadClosed": "Carretera cortada",
               "carriagewayClosures": "Corte de calzada",
               "laneClosures": "Carriles cortados",
-              "weightRestrictionInOperation": "Restriccion de peso",
+              "weightRestrictionInOperation": "Restricción de peso",
               "intermittentShortTermClosures": "Cortes intermitentes",
               "singleAlternateLineTraffic": "Paso alternativo",
               "narrowLanes": "Estrechamiento de carriles",
-              "lanesDeviated": "Desvio de carriles",
-              "newRoadworksLayout": "Modificacion por obras",
+              "lanesDeviated": "Desvío de carriles",
+              "newRoadworksLayout": "Modificación por obras",
               "roadMaintenance": "Obras o mantenimiento",
-              "vehicleObstruction": "Vehiculo obstaculizando la via",
+              "vehicleObstruction": "Vehículo obstaculizando la vía",
               "accident": "Accidente",
               "poorEnvironment": "Condiciones ambientales adversas",
-              "environmentalObstruction": "Obstaculo ambiental",
-              "infrastructureDamageObstruction": "Danos en infraestructura",
-              "abnormalTraffic": "Circulacion anormal",
-              "obstruction": "Obstaculo en la via",
+              "environmentalObstruction": "Obstáculo ambiental",
+              "infrastructureDamageObstruction": "Daños en infraestructura",
+              "abnormalTraffic": "Circulación anormal",
+              "obstruction": "Obstáculo en la vía",
               "roadSurfaceInPoorCondition": "Calzada en mal estado",
-              "doNotUseSpecifiedLanesOrCarriageways": "Prohibicion de utilizar determinados carriles o calzadas",
-              "useOfSpecifiedLanesOrCarriagewaysAllowed": "Circulacion limitada a determinados carriles o calzadas",
-              "driveCarefully": "Circular con precaucion",
+              "doNotUseSpecifiedLanesOrCarriageways": "Carriles o calzadas restringidos",
+              "useOfSpecifiedLanesOrCarriagewaysAllowed": "Circulación limitada",
+              "driveCarefully": "Circular con precaución",
               "noOvertaking": "Prohibido adelantar"
+          }
+
+          sentidos = {
+              "northBound": "Norte",
+              "southBound": "Sur",
+              "eastBound": "Este",
+              "westBound": "Oeste",
+              "northEastBound": "Nordeste",
+              "northWestBound": "Noroeste",
+              "southEastBound": "Sudeste",
+              "southWestBound": "Sudoeste",
+              "unknown": "No especificado"
           }
 
           campos_alerta = [
@@ -129,6 +141,31 @@ jobs:
               "nonWeatherRelatedRoadConditionType",
               "precipitationType",
               "causeType"
+          ]
+
+          campos_extra = [
+              "vehicleType",
+              "vehicleUsage",
+              "vehicleEquipment",
+              "vehicleEquipmentType",
+              "grossVehicleWeight",
+              "typeOfWeight",
+              "vehicleWidth",
+              "vehicleHeight",
+              "vehicleLength",
+              "comparisonOperator",
+              "laneUsage",
+              "roadMaintenanceType",
+              "infrastructureDamageType",
+              "environmentalObstructionType",
+              "vehicleObstructionType",
+              "poorEnvironmentType",
+              "trafficStatusValue",
+              "speedLimit",
+              "generalPublicComment",
+              "comment",
+              "commentType",
+              "winterEquipmentManagementType"
           ]
 
           registros = [
@@ -175,12 +212,10 @@ jobs:
 
               estado = "rojo" if rojo else "amarillo"
 
-              textos = [
+              titulo = " / ".join(
                   traducciones.get(c, c)
                   for c in codigos
-              ]
-
-              titulo = " / ".join(textos)
+              )
 
               if not titulo:
                   titulo = "Incidencia pendiente de clasificar"
@@ -188,13 +223,21 @@ jobs:
               comunidades = valores(r, "autonomousCommunity")
               provincias = valores(r, "province")
               municipios = valores(r, "municipality")
-              sentido = primero(r, "tpegDirection")
+
+              sentido_original = primero(r, "tpegDirection")
+
+              sentido = sentidos.get(
+                  sentido_original,
+                  sentido_original
+              )
 
               puntos = []
 
               for p in valores(r, "kilometerPoint"):
                   try:
-                      puntos.append(float(p.replace(",", ".")))
+                      n = float(p.replace(",", "."))
+                      if math.isfinite(n):
+                          puntos.append(n)
                   except ValueError:
                       pass
 
@@ -206,12 +249,35 @@ jobs:
               for e in r.iter():
                   if nombre(e) == "pointCoordinates":
                       try:
-                          coordenadas.append({
-                              "lat": float(primero(e, "latitude")),
-                              "lon": float(primero(e, "longitude"))
-                          })
+                          lat = float(primero(e, "latitude"))
+                          lon = float(primero(e, "longitude"))
+                          if -90 <= lat <= 90 and -180 <= lon <= 180:
+                              coordenadas.append({
+                                  "lat": lat,
+                                  "lon": lon
+                              })
                       except ValueError:
                           pass
+
+              extras = {}
+
+              for campo in campos_extra:
+                  v = valores(r, campo)
+                  if v:
+                      extras[campo] = v
+
+              datos_adicionales = {}
+
+              for e in r.iter():
+                  campo = nombre(e)
+                  texto = (e.text or "").strip()
+
+                  if len(e) == 0 and texto:
+                      if campo not in datos_adicionales:
+                          datos_adicionales[campo] = []
+
+                      if texto not in datos_adicionales[campo]:
+                          datos_adicionales[campo].append(texto)
 
               detalles = []
 
@@ -252,15 +318,15 @@ jobs:
                       "pk_min": pk_min,
                       "pk_max": pk_max,
                       "sentido": sentido,
+                      "sentido_original": sentido_original,
                       "severidad": severidad,
                       "codigos": codigos,
                       "validez": estados,
                       "inicio": inicio,
                       "fin": fin,
                       "coordenadas": coordenadas,
-                      "xml_original": ET.tostring(
-                          r, encoding="unicode"
-                      )
+                      "restricciones": extras,
+                      "datos_originales": datos_adicionales
                   })
 
           datos = {
@@ -278,9 +344,11 @@ jobs:
               encoding="utf-8"
           ) as f:
               json.dump(
-                  datos, f,
+                  datos,
+                  f,
                   ensure_ascii=False,
-                  indent=2
+                  separators=(",", ":"),
+                  allow_nan=False
               )
 
           os.replace(
@@ -296,7 +364,13 @@ jobs:
               i["estado"] == "rojo"
               for i in incidencias
           ))
-          print("ARCHIVO DGT GENERADO")
+          print("Tamano XML original:",
+                round(os.path.getsize("/tmp/dgt.xml") / 1024, 2),
+                "KB")
+          print("Tamano JSON optimizado:",
+                round(os.path.getsize(archivo) / 1024, 2),
+                "KB")
+          print("ARCHIVO DGT OPTIMIZADO")
           PY
 
       - name: Publicar incidencias DGT
