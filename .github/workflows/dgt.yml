@@ -1,3 +1,4 @@
+
 name: DGT - Prueba de descarga
 
 on:
@@ -12,30 +13,24 @@ jobs:
     timeout-minutes: 5
 
     steps:
-      - name: Consultar recurso oficial DGT
+      - name: Descargar XML oficial DGT
+        run: |
+          curl -fL \
+            --connect-timeout 20 \
+            --max-time 60 \
+            --retry 2 \
+            "https://nap.dgt.es/datex2/v3/dgt/SituationPublication/datex2_v37.xml" \
+            -o /tmp/dgt.xml
+
+      - name: Analizar estructura XML
         run: |
           python3 - <<'PY'
-          import urllib.request
-          import json
           import xml.etree.ElementTree as ET
           from collections import Counter
+          from pathlib import Path
 
-          api = (
-              "https://nap.dgt.es/api/3/action/resource_show"
-              "?id=1d36ea74-593d-4e45-acfa-fb8db5a460bc"
-          )
-
-          with urllib.request.urlopen(api, timeout=30) as r:
-              metadata = json.load(r)
-
-          if not metadata.get("success"):
-              raise ValueError("Recurso DGT no disponible")
-
-          url = metadata["result"]["url"]
-          print("URL oficial:", url)
-
-          with urllib.request.urlopen(url, timeout=60) as r:
-              contenido = r.read()
+          archivo = Path("/tmp/dgt.xml")
+          contenido = archivo.read_bytes()
 
           print("Bytes descargados:", len(contenido))
 
@@ -52,7 +47,7 @@ jobs:
               print(nombre, cantidad)
 
           print("Muestra del XML:")
-          print(contenido[:16000].decode("utf-8", errors="replace"))
+          print(contenido[:20000].decode("utf-8", errors="replace"))
 
           print("PRUEBA DE DESCARGA COMPLETADA")
           PY
