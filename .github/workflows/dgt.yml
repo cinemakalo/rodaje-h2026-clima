@@ -1,1 +1,58 @@
+name: DGT - Prueba de descarga
 
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Consultar recurso oficial DGT
+        run: |
+          python3 - <<'PY'
+          import urllib.request
+          import json
+          import xml.etree.ElementTree as ET
+          from collections import Counter
+
+          api = (
+              "https://nap.dgt.es/api/3/action/resource_show"
+              "?id=1d36ea74-593d-4e45-acfa-fb8db5a460bc"
+          )
+
+          with urllib.request.urlopen(api, timeout=30) as r:
+              metadata = json.load(r)
+
+          if not metadata.get("success"):
+              raise ValueError("Recurso DGT no disponible")
+
+          url = metadata["result"]["url"]
+          print("URL oficial:", url)
+
+          with urllib.request.urlopen(url, timeout=60) as r:
+              contenido = r.read()
+
+          print("Bytes descargados:", len(contenido))
+
+          root = ET.fromstring(contenido)
+          print("Elemento raiz:", root.tag)
+
+          elementos = Counter(
+              e.tag.split("}")[-1]
+              for e in root.iter()
+          )
+
+          print("Elementos XML:")
+          for nombre, cantidad in elementos.most_common(100):
+              print(nombre, cantidad)
+
+          print("Muestra del XML:")
+          print(contenido[:16000].decode("utf-8", errors="replace"))
+
+          print("PRUEBA DE DESCARGA COMPLETADA")
+          PY
