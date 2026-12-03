@@ -21,7 +21,7 @@ small{color:#64748b}
 <body>
 
 <a class="card" id="card" target="_blank" rel="noopener">
-<strong>ESTADO DE LAS VÍAS</strong>
+<strong id="routeLabel">ESTADO DE LAS VÍAS</strong>
 <span id="icon">⚪</span>
 </a>
 
@@ -54,6 +54,11 @@ const rutas={
 };
 
 const ruta=rutas[key];
+
+document.getElementById("routeLabel").textContent=
+  ruta
+    ?"ESTADO DE LAS VÍAS · "+ruta.nombre
+    :"ESTADO DE LAS VÍAS";
 
 const card=document.getElementById("card");
 const icon=document.getElementById("icon");
