@@ -9,13 +9,16 @@
 body{margin:0;padding:2px;font-family:Arial,sans-serif;color:#172b3a}
 .card{display:inline-flex;align-items:center;gap:8px;padding:5px 9px;border:1px solid #d7e2e9;border-radius:7px;font-size:12px;color:#172b3a;text-decoration:none;white-space:nowrap}
 #icon{font-size:15px}
-.item{padding:7px 4px;border-bottom:1px solid #d7e2e9;font-size:13px}
+.item{padding:9px 4px;border-bottom:1px solid #d7e2e9;font-size:13px}
 .item p{margin:4px 0;font-size:12px}
-.item small{font-size:11px;line-height:1.3}
+.item small{font-size:11px;line-height:1.4}
 h2{margin:8px 0;font-size:18px}
+h3{margin:12px 0 6px;font-size:14px}
 small{color:#64748b}
 .contingencia{background:#eef5ff;border:1px solid #b8d3f5;border-radius:7px;padding:10px;margin:8px 0;font-size:12px;line-height:1.5}
 .cobertura{background:#f8fafc;border:1px solid #d7e2e9;border-radius:7px;padding:10px;margin:8px 0;font-size:12px;line-height:1.5}
+.fuente{border:1px solid #d7e2e9;border-radius:7px;padding:9px;margin:8px 0;font-size:12px;line-height:1.5}
+.fuente p{margin:4px 0}
 </style>
 </head>
 <body>
@@ -28,6 +31,7 @@ small{color:#64748b}
 <section id="report" hidden></section>
 
 <script>
+
 const params=new URLSearchParams(location.search);
 const key=params.get("ruta")||params.get("site")||"aiguamog";
 const detail=params.get("detalle")==="1";
@@ -40,34 +44,50 @@ const rutas={
       "C-13":[[85,99.358],[127.850,157.966]],
       "C-28":[[33,67]]
     },
-    parcial:false,
+    fuentes:["transit"],
     aviso:"Filtros kilométricos provisionales en la C-13 y la C-28. Las demás carreteras se consultan completas."
   },
-
   "barcelona-les":{
     nombre:"BARCELONA → LES",
     vias:["C-31","A-2","A-14","A14R2","N-230"],
     tramos:{},
-    parcial:true,
-    aviso:"Cobertura parcial. Solo se dispone de las incidencias de Trànsit. Pendiente incorporar la DGT para cubrir el tramo de Aragón. Filtros kilométricos pendientes de verificar."
+    fuentes:["transit","dgt"],
+    aviso:"Trànsit para Cataluña y DGT para Aragón. Filtros kilométricos pendientes de verificar. Pueden aparecer incidencias fuera del recorrido."
   }
 };
 
+const fuentes={
+  transit:{
+    nombre:"Trànsit",
+    archivo:"incidencias.json",
+    oficial:"https://cit.transit.gencat.cat/",
+    cache:"rodaje_h2026_incidencias"
+  },
+  dgt:{
+    nombre:"DGT",
+    archivo:"incidencias_dgt.json",
+    oficial:"https://infocar.dgt.es/etraffic/",
+    cache:"rodaje_h2026_incidencias_dgt"
+  }
+};
+
+const BASE="https://raw.githubusercontent.com/cinemakalo/rodaje-h2026-clima/main/";
+const LIMITE=45*60*1000;
+
 const ruta=rutas[key];
+const card=document.getElementById("card");
+const icon=document.getElementById("icon");
+const report=document.getElementById("report");
+
+const memoria={};
+const resultados={};
+
+let consultando=false;
 
 document.getElementById("routeLabel").textContent=
   ruta
     ?"ESTADO DE LAS VÍAS · "+ruta.nombre
     :"ESTADO DE LAS VÍAS";
-
-const card=document.getElementById("card");
-const icon=document.getElementById("icon");
-const report=document.getElementById("report");
-
-const LIMITE=45*60*1000;
-const CACHE="rodaje_h2026_incidencias";
-let ultimoInforme=null;
-let consultando=false;
 
 card.href="?ruta="+encodeURIComponent(key)+"&detalle=1";
 
@@ -76,6 +96,13 @@ function add(tag,text,parent){
   el.textContent=text;
   parent.appendChild(el);
   return el;
+}
+
+function enlace(texto,url,parent){
+  const link=add("a",texto,parent);
+  link.href=url;
+  link.target="_blank";
+  link.rel="noopener";
 }
 
 function fechaFuente(d){
@@ -99,19 +126,26 @@ function formatoFecha(fecha){
   );
 }
 
-function guardar(d){
-  ultimoInforme=d;
+function guardar(id,d){
+  memoria[id]=d;
   try{
-    localStorage.setItem(CACHE,JSON.stringify(d));
+    localStorage.setItem(
+      fuentes[id].cache,
+      JSON.stringify(d)
+    );
   }catch(e){}
 }
 
-function recuperar(){
-  if(valido(ultimoInforme))return ultimoInforme;
+function recuperar(id){
+  if(valido(memoria[id]))return memoria[id];
+
   try{
-    const d=JSON.parse(localStorage.getItem(CACHE));
+    const d=JSON.parse(
+      localStorage.getItem(fuentes[id].cache)
+    );
     if(valido(d))return d;
   }catch(e){}
+
   return null;
 }
 
@@ -122,60 +156,295 @@ function normalizarVia(v){
     .replace(/[\s\-–]/g,"");
 }
 
-function mostrar(d,sinConexion=false){
-  if(!valido(d)||!ruta)throw Error();
+function normalizarTexto(v){
+  return String(v||"")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .toLowerCase()
+    .trim();
+}
 
-  const ahora=Date.now();
-  const age=ahora-Date.parse(d.actualizado);
-  const sourceAge=ahora-fechaFuente(d);
+function filtrar(id,d){
 
-  const antiguo=
-    sinConexion ||
-    age<0 ||
-    sourceAge<0 ||
-    age>LIMITE ||
-    sourceAge>LIMITE;
+  return d.incidencias.filter(i=>{
 
-  const items=d.incidencias.filter(i=>{
     const via=normalizarVia(i.via);
 
     if(!ruta.vias.some(v=>normalizarVia(v)===via))
       return false;
 
+    if(id==="dgt"){
+
+      const comunidades=Array.isArray(i.comunidades)
+        ?i.comunidades.map(normalizarTexto):[];
+
+      const provincias=Array.isArray(i.provincias)
+        ?i.provincias.map(normalizarTexto):[];
+
+      const aragon=
+        comunidades.includes("aragon") ||
+        provincias.some(p=>
+          ["huesca","zaragoza","teruel"].includes(p)
+        );
+
+      const territorioConocido=
+        comunidades.length>0 || provincias.length>0;
+
+      if(territorioConocido&&!aragon)
+        return false;
+    }
+
     const tramoKey=Object.keys(ruta.tramos).find(
       v=>normalizarVia(v)===via
     );
 
-    const pk=String(i.descripcion||"").match(
-      /Punt km\.\s*(\d+(?:[.,]\d+)?)\s*[-–]\s*(\d+(?:[.,]\d+)?)/i
-    );
+    if(!tramoKey)return true;
 
-    if(!pk||!tramoKey)return true;
+    let inicio=null;
+    let fin=null;
 
-    const a=Number(pk[1].replace(",","."));
-    const b=Number(pk[2].replace(",","."));
-    const inicio=Math.min(a,b);
-    const fin=Math.max(a,b);
+    if(id==="dgt"){
 
-    return ruta.tramos[tramoKey].some(([min,max])=>
-      inicio<=max&&fin>=min
+      if(Number.isFinite(i.pk_min)&&
+         Number.isFinite(i.pk_max)){
+
+        inicio=Math.min(i.pk_min,i.pk_max);
+        fin=Math.max(i.pk_min,i.pk_max);
+      }
+
+    }else{
+
+      const pk=String(i.descripcion||"").match(
+        /Punt km\.\s*(\d+(?:[.,]\d+)?)\s*[-–]\s*(\d+(?:[.,]\d+)?)/i
+      );
+
+      if(pk){
+        const a=Number(pk[1].replace(",","."));
+        const b=Number(pk[2].replace(",","."));
+        inicio=Math.min(a,b);
+        fin=Math.max(a,b);
+      }
+    }
+
+    if(inicio===null||fin===null)return true;
+
+    return ruta.tramos[tramoKey].some(
+      ([min,max])=>inicio<=max&&fin>=min
     );
   });
+}
 
-  items.sort((a,b)=>
-    Number(b.estado==="rojo")-Number(a.estado==="rojo")
+function estadoFuente(id){
+
+  const r=resultados[id];
+
+  if(!r||!valido(r.datos)){
+    return {
+      id,
+      estado:"sinDatos",
+      items:[],
+      datos:null
+    };
+  }
+
+  const d=r.datos;
+  const ahora=Date.now();
+
+  const edad=ahora-Date.parse(d.actualizado);
+  const edadFuente=ahora-fechaFuente(d);
+
+  const antiguo=
+    r.respaldo ||
+    edad<0 ||
+    edadFuente<0 ||
+    edad>LIMITE ||
+    edadFuente>LIMITE;
+
+  return {
+    id,
+    estado:antiguo?"antiguo":"actual",
+    datos:d,
+    items:filtrar(id,d),
+    edadFuente,
+    respaldo:r.respaldo
+  };
+}
+
+function mostrarFuente(f){
+
+  const bloque=add("div","",report);
+  bloque.className="fuente";
+
+  const simbolo=
+    f.estado==="actual"?"🟢":
+    f.estado==="antiguo"?"🔵":"⚪";
+
+  add("strong",
+    simbolo+" "+fuentes[f.id].nombre,
+    bloque
   );
 
-  const estadoOriginal=items.some(i=>i.estado==="rojo")
-    ?"🔴":items.length?"🟡":ruta.parcial?"⚪":"🟢";
+  if(f.estado==="sinDatos"){
 
-  icon.textContent=antiguo?"🔵":estadoOriginal;
+    add("p","Sin información disponible.",bloque);
 
-  card.title=antiguo
-    ?"Último informe disponible. Datos desactualizados."
-    :ruta.parcial
-      ?"Cobertura parcial. Consultar incidencias y fuentes oficiales."
-      :"Consultar incidencias";
+  }else{
+
+    add("p",
+      f.estado==="actual"
+        ?"Informe actualizado."
+        :"Último informe disponible. Datos desactualizados.",
+      bloque
+    );
+
+    add("p",
+      "Informe oficial: "+
+      formatoFecha(fechaFuente(f.datos)),
+      bloque
+    );
+
+    add("p",
+      "Última descarga: "+
+      formatoFecha(f.datos.actualizado),
+      bloque
+    );
+
+    add("p",
+      "Incidencias del recorrido: "+f.items.length,
+      bloque
+    );
+
+    if(f.respaldo){
+      add("p",
+        "Se está utilizando una copia de respaldo.",
+        bloque
+      );
+    }
+  }
+
+  const p=add("p","",bloque);
+
+  enlace(
+    "Consultar fuente oficial",
+    fuentes[f.id].oficial,
+    p
+  );
+}
+
+function mostrarIncidencia(i){
+
+  const box=add("div","",report);
+  box.className="item";
+
+  const simbolo=i.estado==="rojo"?"🔴":"🟡";
+
+  add("strong",simbolo+" "+i.via,box);
+  add("p",i.titulo||"Incidencia sin clasificar",box);
+  add("small",i.descripcion||"",box);
+
+  add("p",
+    "Fuente: "+fuentes[i.origen].nombre+
+    (i.antigua?" · Informe desactualizado":""),
+    box
+  );
+
+  if(i.origen==="dgt"&&i.restricciones){
+
+    const campos={
+      vehicleType:"Vehículos",
+      grossVehicleWeight:"Peso indicado",
+      typeOfWeight:"Tipo de peso",
+      comparisonOperator:"Operador",
+      vehicleWidth:"Anchura indicada",
+      vehicleHeight:"Altura indicada",
+      vehicleLength:"Longitud indicada",
+      vehicleEquipment:"Equipamiento",
+      vehicleEquipmentType:"Tipo de equipamiento",
+      winterEquipmentManagementType:"Equipamiento invernal",
+      speedLimit:"Límite de velocidad"
+    };
+
+    Object.entries(campos).forEach(([campo,label])=>{
+
+      const v=i.restricciones[campo];
+
+      if(Array.isArray(v)&&v.length){
+
+        add("p",
+          label+": "+v.join(" · "),
+          box
+        );
+      }
+    });
+  }
+}
+
+function mostrar(){
+
+  if(!ruta){
+
+    icon.textContent="⚪";
+    card.title="Ruta no configurada";
+
+    if(detail){
+      report.replaceChildren();
+      add("p","Ruta no configurada.",report);
+    }
+
+    return;
+  }
+
+  const estados=ruta.fuentes.map(estadoFuente);
+
+  const items=estados.flatMap(f=>
+    f.items.map(i=>({
+      ...i,
+      origen:f.id,
+      antigua:f.estado==="antiguo"
+    }))
+  );
+
+  const rojas=items.filter(i=>i.estado==="rojo");
+
+  const actuales=items.filter(i=>!i.antigua);
+
+  const antiguo=estados.some(
+    f=>f.estado==="antiguo"
+  );
+
+  const incompleto=estados.some(
+    f=>f.estado==="sinDatos"
+  );
+
+  const noIdentificadas=estados.some(
+    f=>f.id==="dgt" &&
+       f.datos &&
+       Number(f.datos.registros_sin_via)>0
+  );
+
+  const coberturaPendiente=key==="barcelona-les";
+
+  let simbolo="⚪";
+
+  if(rojas.length){
+    simbolo="🔴";
+  }else if(actuales.length){
+    simbolo="🟡";
+  }else if(antiguo){
+    simbolo="🔵";
+  }else if(incompleto||noIdentificadas||coberturaPendiente){
+    simbolo="⚪";
+  }else{
+    simbolo="🟢";
+  }
+
+  icon.textContent=simbolo;
+
+  card.title=
+    "Consultar incidencias"+
+    (antiguo?" · Datos desactualizados":"")+
+    (incompleto?" · Fuente no disponible":"")+
+    (coberturaPendiente?" · Cobertura pendiente de validar":"");
 
   if(!detail)return;
 
@@ -183,163 +452,107 @@ function mostrar(d,sinConexion=false){
 
   add("h2",ruta.nombre,report);
 
-  if(antiguo){
+  if(antiguo||incompleto){
+
     const aviso=add("div","",report);
     aviso.className="contingencia";
 
-    add("strong","🔵 ÚLTIMO INFORME DISPONIBLE",aviso);
-
-    add("p",
-      "Información desactualizada. Se conservan las últimas incidencias notificadas.",
+    add("strong",
+      antiguo
+        ?"🔵 INFORMACIÓN DESACTUALIZADA"
+        :"⚪ INFORMACIÓN INCOMPLETA",
       aviso
     );
 
-    if(sinConexion){
-      add("p",
-        "No ha sido posible obtener una actualización válida. Se muestra una copia de respaldo.",
-        aviso
-      );
-    }
-
-    if(sourceAge>=0){
-      add("p",
-        "Antigüedad del informe oficial: "+
-        Math.floor(sourceAge/60000)+" minutos.",
-        aviso
-      );
-    }else{
-      add("p","No se puede verificar la antigüedad del informe.",aviso);
-    }
+    add("p",
+      "Una o más fuentes no están actualizadas o disponibles. Se conservan las incidencias conocidas.",
+      aviso
+    );
 
     add("p",
-      "Consultar las fuentes oficiales antes de iniciar el desplazamiento.",
+      "Consultar las fuentes oficiales antes del desplazamiento.",
       aviso
     );
   }
 
-  if(ruta.parcial){
-    const cobertura=add("div","",report);
-    cobertura.className="cobertura";
+  if(coberturaPendiente||noIdentificadas){
 
-    add("strong","⚪ COBERTURA PARCIAL",cobertura);
-    add("p",ruta.aviso,cobertura);
+    const aviso=add("div","",report);
+    aviso.className="cobertura";
+
+    add("strong","⚪ COBERTURA PENDIENTE DE VALIDAR",aviso);
+
+    if(coberturaPendiente){
+      add("p",ruta.aviso,aviso);
+    }
+
+    if(noIdentificadas){
+      add("p",
+        "La DGT contiene registros sin carretera identificada.",
+        aviso
+      );
+    }
   }
 
   add("p",
-    estadoOriginal+" "+items.length+
-    (antiguo?" incidencias del último informe":" incidencias notificadas"),
+    simbolo+" "+items.length+
+    " incidencias notificadas",
+    report
+  );
+
+  items.sort((a,b)=>
+    Number(b.estado==="rojo")-
+    Number(a.estado==="rojo")
+  );
+
+  items.forEach(mostrarIncidencia);
+
+  if(!items.length){
+
+    add("p",
+      antiguo||incompleto||noIdentificadas||coberturaPendiente
+        ?"No se han encontrado incidencias en los datos disponibles. No se puede confirmar el estado completo del recorrido."
+        :"Sin incidencias notificadas en las vías y tramos consultados.",
+      report
+    );
+  }
+
+  add("h3","ESTADO DE LAS FUENTES",report);
+
+  estados.forEach(mostrarFuente);
+
+  add("p",
+    "Carreteras consultadas: "+ruta.vias.join(" · "),
+    report
+  );
+
+  if(!coberturaPendiente){
+    add("p",ruta.aviso,report);
+  }
+
+  add("p",
+    "Los accesos locales no están verificados. Las restricciones específicas por nieve y vehículos requieren confirmación oficial. La ausencia de alertas no garantiza que la vía sea transitable.",
     report
   );
 
   add("small",
-    "Último informe oficial: "+formatoFecha(fechaFuente(d)),
+    "Información del último informe disponible, no previsión para la fecha de rodaje.",
     report
   );
-
-  add("p",
-    "Última descarga: "+formatoFecha(d.actualizado),
-    report
-  );
-
-  items.forEach(i=>{
-    const box=add("div","",report);
-    box.className="item";
-
-    add("strong",
-      (i.estado==="rojo"?"🔴 ":"🟡 ")+i.via,
-      box
-    );
-
-    add("p",i.titulo,box);
-    add("small",i.descripcion,box);
-  });
-
-  if(!items.length){
-    add("p",
-      antiguo
-        ?"El último informe no contenía incidencias en los tramos consultados. Se desconoce el estado actual."
-        :ruta.parcial
-          ?"Sin incidencias notificadas en la fuente disponible. No se dispone de cobertura completa del recorrido."
-          :"Sin incidencias notificadas en los tramos y vías consultados.",
-      report
-    );
-  }
-
-  pieInforme();
 }
 
-function enlace(texto,url,parent){
-  const link=add("a",texto,parent);
-  link.href=url;
-  link.target="_blank";
-  link.rel="noopener";
-}
-
-function pieInforme(){
-  if(ruta){
-    add("p","Carreteras consultadas: "+ruta.vias.join(" · "),report);
-
-    if(!ruta.parcial){
-      add("p",ruta.aviso,report);
-    }
-  }
-
-  add("p",
-    "Algunas incidencias pueden quedar fuera del recorrido. Los accesos locales no están verificados. La ausencia de alertas no garantiza que la vía sea transitable. Información del último informe disponible, no previsión para la fecha de rodaje.",
-    report
-  );
-
-  const fuente=add("p","",report);
-  enlace(
-    "Consultar fuente oficial: Trànsit",
-    "https://cit.transit.gencat.cat/",
-    fuente
-  );
-
-  if(ruta&&ruta.parcial){
-    const fuenteDGT=add("p","",report);
-    enlace(
-      "Consultar manualmente: DGT",
-      "https://infocar.dgt.es/etraffic/",
-      fuenteDGT
-    );
-  }
-}
-
-function sinDatos(){
-  icon.textContent="⚪";
-  card.title="Sin información disponible";
-
-  if(detail){
-    report.replaceChildren();
-    add("h2",ruta?ruta.nombre:"ESTADO DE LAS VÍAS",report);
-
-    add("p",
-      ruta?"⚪ No hay información disponible.":"⚪ Ruta no configurada.",
-      report
-    );
-
-    if(ruta&&ruta.parcial){
-      const cobertura=add("div","",report);
-      cobertura.className="cobertura";
-      add("strong","COBERTURA PARCIAL",cobertura);
-      add("p",ruta.aviso,cobertura);
-    }
-
-    pieInforme();
-  }
-}
-
-async function actualizar(){
-  if(consultando||!ruta)return;
-  consultando=true;
+async function descargar(id){
 
   const controller=new AbortController();
-  const timeout=setTimeout(()=>controller.abort(),12000);
+
+  const timeout=setTimeout(
+    ()=>controller.abort(),15000
+  );
 
   try{
+
     const r=await fetch(
-      "https://raw.githubusercontent.com/cinemakalo/rodaje-h2026-clima/main/incidencias.json?t="+Date.now(),
+      BASE+fuentes[id].archivo+"?t="+Date.now(),
       {
         cache:"no-store",
         signal:controller.signal
@@ -352,54 +565,95 @@ async function actualizar(){
 
     if(!valido(d))throw Error();
 
-    const anterior=recuperar();
+    if(id==="dgt"&&d.fuente!=="DGT")
+      throw Error();
 
-    if(anterior &&
+    const anterior=recuperar(id);
+
+    if(anterior&&
        fechaFuente(anterior)>fechaFuente(d)){
-      mostrar(anterior,true);
+
+      resultados[id]={
+        datos:anterior,
+        respaldo:true
+      };
+
     }else{
-      guardar(d);
-      mostrar(d);
+
+      guardar(id,d);
+
+      resultados[id]={
+        datos:d,
+        respaldo:false
+      };
     }
 
   }catch(e){
-    const respaldo=recuperar();
 
-    if(respaldo){
-      try{
-        mostrar(respaldo,true);
-      }catch(e){
-        sinDatos();
-      }
-    }else{
-      sinDatos();
-    }
+    resultados[id]={
+      datos:recuperar(id),
+      respaldo:true
+    };
+
   }finally{
+
     clearTimeout(timeout);
+  }
+}
+
+async function actualizar(){
+
+  if(consultando||!ruta)return;
+
+  consultando=true;
+
+  try{
+
+    await Promise.all(
+      ruta.fuentes.map(descargar)
+    );
+
+    mostrar();
+
+  }finally{
+
     consultando=false;
   }
 }
 
 if(detail){
+
   card.hidden=true;
   card.style.display="none";
   report.hidden=false;
 }
 
-if(!ruta){
-  sinDatos();
-}else{
-  const respaldoInicial=recuperar();
+if(ruta){
 
-  if(respaldoInicial){
-    try{
-      mostrar(respaldoInicial,true);
-    }catch(e){}
-  }
+  ruta.fuentes.forEach(id=>{
 
+    const respaldo=recuperar(id);
+
+    if(respaldo){
+
+      resultados[id]={
+        datos:respaldo,
+        respaldo:true
+      };
+    }
+  });
+
+  mostrar();
   actualizar();
-  setInterval(actualizar,60000);
+
+  setInterval(actualizar,300000);
+  setInterval(mostrar,60000);
+
+}else{
+
+  mostrar();
 }
+
 </script>
 </body>
 </html>
