@@ -1,5 +1,5 @@
 
-name: DGT - Prueba de descarga
+name: DGT - Analisis de incidencias
 
 on:
   workflow_dispatch:
@@ -22,32 +22,135 @@ jobs:
             "https://nap.dgt.es/datex2/v3/dgt/SituationPublication/datex2_v37.xml" \
             -o /tmp/dgt.xml
 
-      - name: Analizar estructura XML
+      - name: Analizar incidencias
         run: |
           python3 - <<'PY'
           import xml.etree.ElementTree as ET
           from collections import Counter
-          from pathlib import Path
+          import unicodedata
 
-          archivo = Path("/tmp/dgt.xml")
-          contenido = archivo.read_bytes()
+          root = ET.parse("/tmp/dgt.xml").getroot()
 
-          print("Bytes descargados:", len(contenido))
+          def nombre(e):
+              return e.tag.split("}")[-1]
 
-          root = ET.fromstring(contenido)
-          print("Elemento raiz:", root.tag)
+          def valores(e, campo):
+              return list(dict.fromkeys(
+                  x.text.strip()
+                  for x in e.iter()
+                  if nombre(x) == campo and x.text
+              ))
 
-          elementos = Counter(
-              e.tag.split("}")[-1]
-              for e in root.iter()
+          def normalizar(texto):
+              return "".join(
+                  c for c in unicodedata.normalize("NFD", texto)
+                  if unicodedata.category(c) != "Mn"
+              ).lower().strip()
+
+          registros = [
+              e for e in root.iter()
+              if nombre(e) == "situationRecord"
+          ]
+
+          print("FECHA OFICIAL:", valores(root, "publicationTime"))
+          print("TOTAL REGISTROS:", len(registros))
+
+          campos = [
+              "validityStatus",
+              "roadName",
+              "autonomousCommunity",
+              "province",
+              "municipality",
+              "kilometerPoint",
+              "tpegDirection",
+              "causeType",
+              "laneUsage",
+              "roadOrCarriagewayOrLaneManagementType",
+              "trafficRestrictionType",
+              "generalInstructionToRoadUsersType",
+              "weatherRelatedRoadConditionType",
+              "nonWeatherRelatedRoadConditionType",
+              "precipitationType",
+              "trafficStatusValue",
+              "severity",
+              "overallStartTime",
+              "overallEndTime"
+          ]
+
+          print("\n=== VALORES PRESENTES EN TODA ESPANA ===")
+
+          for campo in campos:
+              if campo in [
+                  "roadName", "municipality",
+                  "kilometerPoint", "overallStartTime",
+                  "overallEndTime"
+              ]:
+                  continue
+
+              contador = Counter()
+
+              for registro in registros:
+                  contador.update(valores(registro, campo))
+
+              if contador:
+                  print(campo, dict(contador))
+
+          aragon = []
+
+          for registro in registros:
+              comunidades = valores(
+                  registro, "autonomousCommunity"
+              )
+              provincias = valores(registro, "province")
+
+              if (
+                  any(normalizar(c) == "aragon"
+                      for c in comunidades)
+                  or any(normalizar(p) in [
+                      "huesca", "zaragoza", "teruel"
+                  ] for p in provincias)
+              ):
+                  aragon.append(registro)
+
+          print("\n=== INCIDENCIAS DE ARAGON ===")
+          print("TOTAL:", len(aragon))
+
+          for registro in aragon:
+              print("\n----------------------")
+              print("ID:", registro.get("id"))
+
+              for campo in campos:
+                  datos = valores(registro, campo)
+                  if datos:
+                      print(campo, ":", " | ".join(datos))
+
+          print("\n=== XML COMPLETO DE LA N-230 ===")
+
+          n230 = [
+              r for r in registros
+              if any(
+                  v.upper().replace("-", "").replace(" ", "") == "N230"
+                  for v in valores(r, "roadName")
+              )
+          ]
+
+          print("TOTAL N-230:", len(n230))
+
+          for registro in n230:
+              print(ET.tostring(registro, encoding="unicode"))
+
+          print("\n=== TIPOS DE INCIDENCIAS ===")
+
+          tipos = Counter(
+              r.get(
+                  "{http://www.w3.org/2001/XMLSchema-instance}type",
+                  "desconocido"
+              )
+              for r in registros
           )
 
-          print("Elementos XML:")
-          for nombre, cantidad in elementos.most_common(100):
-              print(nombre, cantidad)
+          for tipo, cantidad in tipos.most_common():
+              print(tipo, cantidad)
 
-          print("Muestra del XML:")
-          print(contenido[:20000].decode("utf-8", errors="replace"))
-
-          print("PRUEBA DE DESCARGA COMPLETADA")
+          print("\nANALISIS COMPLETADO")
           PY
