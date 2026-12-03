@@ -1,33 +1,45 @@
 
-name: DGT - Analisis de incidencias
+name: DGT - Incidencias de carreteras
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '2,12,22,32,42,52 * * * *'
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: incidencias-dgt
+  cancel-in-progress: false
 
 jobs:
-  comprobar:
+  actualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
 
     steps:
+      - uses: actions/checkout@v5
+
       - name: Descargar XML oficial DGT
         run: |
           curl -fL \
-            --connect-timeout 20 \
+            --connect-timeout 15 \
             --max-time 60 \
-            --retry 2 \
+            --retry 3 \
+            --retry-delay 5 \
+            --retry-all-errors \
+            --retry-max-time 180 \
             "https://nap.dgt.es/datex2/v3/dgt/SituationPublication/datex2_v37.xml" \
             -o /tmp/dgt.xml
 
-      - name: Analizar incidencias
+      - name: Procesar incidencias DGT
         run: |
           python3 - <<'PY'
           import xml.etree.ElementTree as ET
-          from collections import Counter
-          import unicodedata
+          import json
+          import os
+          from datetime import datetime, timezone
 
           root = ET.parse("/tmp/dgt.xml").getroot()
 
@@ -38,119 +50,282 @@ jobs:
               return list(dict.fromkeys(
                   x.text.strip()
                   for x in e.iter()
-                  if nombre(x) == campo and x.text
+                  if nombre(x) == campo
+                  and x.text and x.text.strip()
               ))
 
-          def normalizar(texto):
-              return "".join(
-                  c for c in unicodedata.normalize("NFD", texto)
-                  if unicodedata.category(c) != "Mn"
-              ).lower().strip()
+          def primero(e, campo):
+              v = valores(e, campo)
+              return v[0] if v else ""
 
-          registros = [
-              e for e in root.iter()
-              if nombre(e) == "situationRecord"
-          ]
+          def fecha(valor):
+              d = datetime.fromisoformat(
+                  valor.replace("Z", "+00:00")
+              )
+              if d.tzinfo is None:
+                  raise ValueError("Fecha sin zona horaria")
+              return d
 
-          print("FECHA OFICIAL:", valores(root, "publicationTime"))
-          print("TOTAL REGISTROS:", len(registros))
+          if nombre(root) != "payload":
+              raise ValueError("XML DGT no reconocido")
 
-          campos = [
-              "validityStatus",
-              "roadName",
-              "autonomousCommunity",
-              "province",
-              "municipality",
-              "kilometerPoint",
-              "tpegDirection",
-              "causeType",
-              "laneUsage",
+          if not root.get(
+              "{http://www.w3.org/2001/XMLSchema-instance}type",
+              ""
+          ).endswith("SituationPublication"):
+              raise ValueError("Publicacion DGT no reconocida")
+
+          fecha_fuente = primero(root, "publicationTime")
+
+          if not fecha_fuente:
+              raise ValueError("Fecha oficial no disponible")
+
+          fecha_nueva = fecha(fecha_fuente)
+
+          ahora = datetime.now(timezone.utc)
+
+          if (fecha_nueva - ahora).total_seconds() > 300:
+              raise ValueError("Fecha oficial futura")
+
+          archivo = "incidencias_dgt.json"
+
+          if os.path.exists(archivo):
+              with open(archivo, encoding="utf-8") as f:
+                  anterior = json.load(f)
+
+              if fecha_nueva < fecha(anterior["fecha_fuente"]):
+                  raise ValueError("Informe anterior al ultimo valido")
+
+          traducciones = {
+              "roadClosed": "Carretera cortada",
+              "carriagewayClosures": "Corte de calzada",
+              "laneClosures": "Carriles cortados",
+              "weightRestrictionInOperation": "Restriccion de peso",
+              "intermittentShortTermClosures": "Cortes intermitentes",
+              "singleAlternateLineTraffic": "Paso alternativo",
+              "narrowLanes": "Estrechamiento de carriles",
+              "lanesDeviated": "Desvio de carriles",
+              "newRoadworksLayout": "Modificacion por obras",
+              "roadMaintenance": "Obras o mantenimiento",
+              "vehicleObstruction": "Vehiculo obstaculizando la via",
+              "accident": "Accidente",
+              "poorEnvironment": "Condiciones ambientales adversas",
+              "environmentalObstruction": "Obstaculo ambiental",
+              "infrastructureDamageObstruction": "Danos en infraestructura",
+              "abnormalTraffic": "Circulacion anormal",
+              "obstruction": "Obstaculo en la via",
+              "roadSurfaceInPoorCondition": "Calzada en mal estado",
+              "doNotUseSpecifiedLanesOrCarriageways": "Prohibicion de utilizar determinados carriles o calzadas",
+              "useOfSpecifiedLanesOrCarriagewaysAllowed": "Circulacion limitada a determinados carriles o calzadas",
+              "driveCarefully": "Circular con precaucion",
+              "noOvertaking": "Prohibido adelantar"
+          }
+
+          campos_alerta = [
               "roadOrCarriagewayOrLaneManagementType",
               "trafficRestrictionType",
               "generalInstructionToRoadUsersType",
               "weatherRelatedRoadConditionType",
               "nonWeatherRelatedRoadConditionType",
               "precipitationType",
-              "trafficStatusValue",
-              "severity",
-              "overallStartTime",
-              "overallEndTime"
+              "causeType"
           ]
 
-          print("\n=== VALORES PRESENTES EN TODA ESPANA ===")
+          registros = [
+              e for e in root.iter()
+              if nombre(e) == "situationRecord"
+          ]
 
-          for campo in campos:
-              if campo in [
-                  "roadName", "municipality",
-                  "kilometerPoint", "overallStartTime",
-                  "overallEndTime"
-              ]:
+          if not registros:
+              raise ValueError(
+                  "Publicacion sin registros: requiere comprobacion"
+              )
+
+          incidencias = []
+          sin_via = 0
+
+          for r in registros:
+
+              estados = valores(r, "validityStatus")
+
+              if estados and all(
+                  s == "suspended" for s in estados
+              ):
                   continue
 
-              contador = Counter()
+              vias = valores(r, "roadName")
 
-              for registro in registros:
-                  contador.update(valores(registro, campo))
+              if not vias:
+                  sin_via += 1
+                  vias = ["SIN IDENTIFICAR"]
 
-              if contador:
-                  print(campo, dict(contador))
+              codigos = list(dict.fromkeys(
+                  codigo
+                  for campo in campos_alerta
+                  for codigo in valores(r, campo)
+              ))
 
-          aragon = []
+              severidad = primero(r, "severity")
 
-          for registro in registros:
-              comunidades = valores(
-                  registro, "autonomousCommunity"
+              rojo = (
+                  "roadClosed" in codigos
+                  or "carriagewayClosures" in codigos
+                  or severidad == "highest"
               )
-              provincias = valores(registro, "province")
 
-              if (
-                  any(normalizar(c) == "aragon"
-                      for c in comunidades)
-                  or any(normalizar(p) in [
-                      "huesca", "zaragoza", "teruel"
-                  ] for p in provincias)
-              ):
-                  aragon.append(registro)
+              estado = "rojo" if rojo else "amarillo"
 
-          print("\n=== INCIDENCIAS DE ARAGON ===")
-          print("TOTAL:", len(aragon))
+              textos = [
+                  traducciones.get(c, c)
+                  for c in codigos
+              ]
 
-          for registro in aragon:
-              print("\n----------------------")
-              print("ID:", registro.get("id"))
+              titulo = " / ".join(textos)
 
-              for campo in campos:
-                  datos = valores(registro, campo)
-                  if datos:
-                      print(campo, ":", " | ".join(datos))
+              if not titulo:
+                  titulo = "Incidencia pendiente de clasificar"
 
-          print("\n=== XML COMPLETO DE LA N-230 ===")
+              comunidades = valores(r, "autonomousCommunity")
+              provincias = valores(r, "province")
+              municipios = valores(r, "municipality")
+              sentido = primero(r, "tpegDirection")
 
-          n230 = [
-              r for r in registros
-              if any(
-                  v.upper().replace("-", "").replace(" ", "") == "N230"
-                  for v in valores(r, "roadName")
+              puntos = []
+
+              for p in valores(r, "kilometerPoint"):
+                  try:
+                      puntos.append(float(p.replace(",", ".")))
+                  except ValueError:
+                      pass
+
+              pk_min = min(puntos) if puntos else None
+              pk_max = max(puntos) if puntos else None
+
+              coordenadas = []
+
+              for e in r.iter():
+                  if nombre(e) == "pointCoordinates":
+                      try:
+                          coordenadas.append({
+                              "lat": float(primero(e, "latitude")),
+                              "lon": float(primero(e, "longitude"))
+                          })
+                      except ValueError:
+                          pass
+
+              detalles = []
+
+              if provincias:
+                  detalles.append(", ".join(provincias))
+
+              if municipios:
+                  detalles.append(", ".join(municipios))
+
+              if puntos:
+                  detalles.append(
+                      "PK " + str(pk_min) + " - " + str(pk_max)
+                  )
+
+              if sentido:
+                  detalles.append("Sentido: " + sentido)
+
+              inicio = primero(r, "overallStartTime")
+              fin = primero(r, "overallEndTime")
+
+              if inicio:
+                  detalles.append("Inicio: " + inicio)
+
+              if fin:
+                  detalles.append("Fin previsto: " + fin)
+
+              for via in vias:
+                  incidencias.append({
+                      "id": r.get("id", ""),
+                      "fuente": "DGT",
+                      "via": via,
+                      "titulo": titulo,
+                      "descripcion": " | ".join(detalles),
+                      "estado": estado,
+                      "comunidades": comunidades,
+                      "provincias": provincias,
+                      "municipios": municipios,
+                      "pk_min": pk_min,
+                      "pk_max": pk_max,
+                      "sentido": sentido,
+                      "severidad": severidad,
+                      "codigos": codigos,
+                      "validez": estados,
+                      "inicio": inicio,
+                      "fin": fin,
+                      "coordenadas": coordenadas,
+                      "xml_original": ET.tostring(
+                          r, encoding="unicode"
+                      )
+                  })
+
+          datos = {
+              "fuente": "DGT",
+              "actualizado": ahora.isoformat(),
+              "fecha_fuente": fecha_fuente,
+              "total_registros": len(registros),
+              "registros_sin_via": sin_via,
+              "incidencias": incidencias
+          }
+
+          with open(
+              "incidencias_dgt.tmp",
+              "w",
+              encoding="utf-8"
+          ) as f:
+              json.dump(
+                  datos, f,
+                  ensure_ascii=False,
+                  indent=2
               )
-          ]
 
-          print("TOTAL N-230:", len(n230))
-
-          for registro in n230:
-              print(ET.tostring(registro, encoding="unicode"))
-
-          print("\n=== TIPOS DE INCIDENCIAS ===")
-
-          tipos = Counter(
-              r.get(
-                  "{http://www.w3.org/2001/XMLSchema-instance}type",
-                  "desconocido"
-              )
-              for r in registros
+          os.replace(
+              "incidencias_dgt.tmp",
+              archivo
           )
 
-          for tipo, cantidad in tipos.most_common():
-              print(tipo, cantidad)
-
-          print("\nANALISIS COMPLETADO")
+          print("Fecha oficial:", fecha_fuente)
+          print("Registros originales:", len(registros))
+          print("Incidencias procesadas:", len(incidencias))
+          print("Registros sin carretera:", sin_via)
+          print("Alertas rojas:", sum(
+              i["estado"] == "rojo"
+              for i in incidencias
+          ))
+          print("ARCHIVO DGT GENERADO")
           PY
+
+      - name: Publicar incidencias DGT
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add incidencias_dgt.json
+
+          if git diff --cached --quiet; then
+            echo "No hay cambios"
+            exit 0
+          fi
+
+          git commit -m "Actualizar incidencias DGT"
+
+          for intento in 1 2 3; do
+            if git push origin main; then
+              echo "Datos DGT publicados correctamente"
+              exit 0
+            fi
+
+            if [ "$intento" -eq 3 ]; then
+              break
+            fi
+
+            git pull --rebase origin main
+            sleep 5
+          done
+
+          echo "No se han podido publicar los datos DGT"
+          exit 1
