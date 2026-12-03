@@ -15,6 +15,7 @@ body{margin:0;padding:2px;font-family:Arial,sans-serif;color:#172b3a}
 h2{margin:8px 0;font-size:18px}
 small{color:#64748b}
 .contingencia{background:#eef5ff;border:1px solid #b8d3f5;border-radius:7px;padding:10px;margin:8px 0;font-size:12px;line-height:1.5}
+.cobertura{background:#f8fafc;border:1px solid #d7e2e9;border-radius:7px;padding:10px;margin:8px 0;font-size:12px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -28,21 +29,31 @@ small{color:#64748b}
 
 <script>
 const params=new URLSearchParams(location.search);
-const key=params.get("site")||"aiguamog";
+const key=params.get("ruta")||params.get("site")||"aiguamog";
 const detail=params.get("detalle")==="1";
 
-const roads={
-  aiguamog:["L-313a","L-313","C-1412a","C-14","C-1412b","C-13","N-260","C-28"]
+const rutas={
+  aiguamog:{
+    nombre:"GUISSONA → AIGUAMÒG",
+    vias:["L-313a","L-313","C-1412a","C-14","C-1412b","C-13","N-260","C-28"],
+    tramos:{
+      "C-13":[[85,99.358],[127.850,157.966]],
+      "C-28":[[33,67]]
+    },
+    parcial:false,
+    aviso:"Filtros kilométricos provisionales en la C-13 y la C-28. Las demás carreteras se consultan completas."
+  },
+
+  "barcelona-les":{
+    nombre:"BARCELONA → LES",
+    vias:["C-31","A-2","A-14","A14R2","N-230"],
+    tramos:{},
+    parcial:true,
+    aviso:"Cobertura parcial. Solo se dispone de las incidencias de Trànsit. Pendiente incorporar la DGT para cubrir el tramo de Aragón. Filtros kilométricos pendientes de verificar."
+  }
 };
 
-const names={
-  aiguamog:"GUISSONA → AIGUAMÒG"
-};
-
-const tramos={
-  "C-13":[[85,99.358],[127.850,157.966]],
-  "C-28":[[33,67]]
-};
+const ruta=rutas[key];
 
 const card=document.getElementById("card");
 const icon=document.getElementById("icon");
@@ -53,7 +64,7 @@ const CACHE="rodaje_h2026_incidencias";
 let ultimoInforme=null;
 let consultando=false;
 
-card.href="?site="+encodeURIComponent(key)+"&detalle=1";
+card.href="?ruta="+encodeURIComponent(key)+"&detalle=1";
 
 function add(tag,text,parent){
   const el=document.createElement(tag);
@@ -99,8 +110,15 @@ function recuperar(){
   return null;
 }
 
+function normalizarVia(v){
+  return String(v||"")
+    .trim()
+    .toUpperCase()
+    .replace(/[\s\-–]/g,"");
+}
+
 function mostrar(d,sinConexion=false){
-  if(!valido(d)||!roads[key])throw Error();
+  if(!valido(d)||!ruta)throw Error();
 
   const ahora=Date.now();
   const age=ahora-Date.parse(d.actualizado);
@@ -114,23 +132,27 @@ function mostrar(d,sinConexion=false){
     sourceAge>LIMITE;
 
   const items=d.incidencias.filter(i=>{
-    const via=String(i.via||"").toUpperCase();
+    const via=normalizarVia(i.via);
 
-    if(!roads[key].some(v=>v.toUpperCase()===via))
+    if(!ruta.vias.some(v=>normalizarVia(v)===via))
       return false;
+
+    const tramoKey=Object.keys(ruta.tramos).find(
+      v=>normalizarVia(v)===via
+    );
 
     const pk=String(i.descripcion||"").match(
       /Punt km\.\s*(\d+(?:[.,]\d+)?)\s*[-–]\s*(\d+(?:[.,]\d+)?)/i
     );
 
-    if(!pk||!tramos[via])return true;
+    if(!pk||!tramoKey)return true;
 
     const a=Number(pk[1].replace(",","."));
     const b=Number(pk[2].replace(",","."));
     const inicio=Math.min(a,b);
     const fin=Math.max(a,b);
 
-    return tramos[via].some(([min,max])=>
+    return ruta.tramos[tramoKey].some(([min,max])=>
       inicio<=max&&fin>=min
     );
   });
@@ -140,19 +162,21 @@ function mostrar(d,sinConexion=false){
   );
 
   const estadoOriginal=items.some(i=>i.estado==="rojo")
-    ?"🔴":items.length?"🟡":"🟢";
+    ?"🔴":items.length?"🟡":ruta.parcial?"⚪":"🟢";
 
   icon.textContent=antiguo?"🔵":estadoOriginal;
 
   card.title=antiguo
     ?"Último informe disponible. Datos desactualizados."
-    :"Consultar incidencias";
+    :ruta.parcial
+      ?"Cobertura parcial. Consultar incidencias y fuentes oficiales."
+      :"Consultar incidencias";
 
   if(!detail)return;
 
   report.replaceChildren();
 
-  add("h2",names[key]||"ESTADO DE LAS VÍAS",report);
+  add("h2",ruta.nombre,report);
 
   if(antiguo){
     const aviso=add("div","",report);
@@ -167,7 +191,7 @@ function mostrar(d,sinConexion=false){
 
     if(sinConexion){
       add("p",
-        "No ha sido posible obtener una actualización. Se muestra una copia de respaldo.",
+        "No ha sido posible obtener una actualización válida. Se muestra una copia de respaldo.",
         aviso
       );
     }
@@ -183,9 +207,17 @@ function mostrar(d,sinConexion=false){
     }
 
     add("p",
-      "Consultar Trànsit antes de iniciar el desplazamiento.",
+      "Consultar las fuentes oficiales antes de iniciar el desplazamiento.",
       aviso
     );
+  }
+
+  if(ruta.parcial){
+    const cobertura=add("div","",report);
+    cobertura.className="cobertura";
+
+    add("strong","⚪ COBERTURA PARCIAL",cobertura);
+    add("p",ruta.aviso,cobertura);
   }
 
   add("p",
@@ -221,7 +253,9 @@ function mostrar(d,sinConexion=false){
     add("p",
       antiguo
         ?"El último informe no contenía incidencias en los tramos consultados. Se desconoce el estado actual."
-        :"Sin incidencias notificadas en los tramos y vías consultados.",
+        :ruta.parcial
+          ?"Sin incidencias notificadas en la fuente disponible. No se dispone de cobertura completa del recorrido."
+          :"Sin incidencias notificadas en los tramos y vías consultados.",
       report
     );
   }
@@ -229,16 +263,42 @@ function mostrar(d,sinConexion=false){
   pieInforme();
 }
 
+function enlace(texto,url,parent){
+  const link=add("a",texto,parent);
+  link.href=url;
+  link.target="_blank";
+  link.rel="noopener";
+}
+
 function pieInforme(){
+  if(ruta){
+    add("p","Carreteras consultadas: "+ruta.vias.join(" · "),report);
+
+    if(!ruta.parcial){
+      add("p",ruta.aviso,report);
+    }
+  }
+
   add("p",
-    "Aviso: filtros kilométricos provisionales en la C-13 y la C-28. Las demás carreteras se consultan completas. Algunas incidencias pueden quedar fuera del recorrido. Los accesos locales no están verificados. La ausencia de alertas no garantiza que la vía sea transitable. Información del último informe disponible, no previsión para la fecha de rodaje.",
+    "Algunas incidencias pueden quedar fuera del recorrido. Los accesos locales no están verificados. La ausencia de alertas no garantiza que la vía sea transitable. Información del último informe disponible, no previsión para la fecha de rodaje.",
     report
   );
 
-  const link=add("a","Consultar fuente oficial: Trànsit",report);
-  link.href="https://cit.transit.gencat.cat/";
-  link.target="_blank";
-  link.rel="noopener";
+  const fuente=add("p","",report);
+  enlace(
+    "Consultar fuente oficial: Trànsit",
+    "https://cit.transit.gencat.cat/",
+    fuente
+  );
+
+  if(ruta&&ruta.parcial){
+    const fuenteDGT=add("p","",report);
+    enlace(
+      "Consultar manualmente: DGT",
+      "https://infocar.dgt.es/etraffic/",
+      fuenteDGT
+    );
+  }
 }
 
 function sinDatos(){
@@ -247,14 +307,26 @@ function sinDatos(){
 
   if(detail){
     report.replaceChildren();
-    add("h2",names[key]||"ESTADO DE LAS VÍAS",report);
-    add("p","⚪ No hay información disponible.",report);
+    add("h2",ruta?ruta.nombre:"ESTADO DE LAS VÍAS",report);
+
+    add("p",
+      ruta?"⚪ No hay información disponible.":"⚪ Ruta no configurada.",
+      report
+    );
+
+    if(ruta&&ruta.parcial){
+      const cobertura=add("div","",report);
+      cobertura.className="cobertura";
+      add("strong","COBERTURA PARCIAL",cobertura);
+      add("p",ruta.aviso,cobertura);
+    }
+
     pieInforme();
   }
 }
 
 async function actualizar(){
-  if(consultando)return;
+  if(consultando||!ruta)return;
   consultando=true;
 
   const controller=new AbortController();
@@ -309,16 +381,20 @@ if(detail){
   report.hidden=false;
 }
 
-const respaldoInicial=recuperar();
+if(!ruta){
+  sinDatos();
+}else{
+  const respaldoInicial=recuperar();
 
-if(respaldoInicial){
-  try{
-    mostrar(respaldoInicial,true);
-  }catch(e){}
+  if(respaldoInicial){
+    try{
+      mostrar(respaldoInicial,true);
+    }catch(e){}
+  }
+
+  actualizar();
+  setInterval(actualizar,60000);
 }
-
-actualizar();
-setInterval(actualizar,60000);
 </script>
 </body>
 </html>
