@@ -388,7 +388,7 @@ jobs:
           git commit -m "Actualizar incidencias DGT"
 
           for intento in 1 2 3; do
-            if git push origin main; then
+            if git push origin HEAD:refs/heads/desarrollo-h2026; then
               echo "Datos DGT publicados correctamente"
               exit 0
             fi
@@ -397,7 +397,7 @@ jobs:
               break
             fi
 
-            git pull --rebase origin main
+            git pull --rebase origin desarrollo-h2026
             sleep 5
           done
 
