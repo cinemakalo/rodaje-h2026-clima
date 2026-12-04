@@ -61,17 +61,17 @@ const fuentes={
     nombre:"Trànsit",
     archivo:"incidencias.json",
     oficial:"https://cit.transit.gencat.cat/",
-    cache:"rodaje_h2026_incidencias"
+    cache:"rodaje_h2026_dev_incidencias"
   },
   dgt:{
     nombre:"DGT",
     archivo:"incidencias_dgt.json",
     oficial:"https://infocar.dgt.es/etraffic/",
-    cache:"rodaje_h2026_incidencias_dgt"
+    cache:"rodaje_h2026_dev_incidencias_dgt"
   }
 };
 
-const BASE="https://raw.githubusercontent.com/cinemakalo/rodaje-h2026-clima/main/";
+const BASE="https://raw.githubusercontent.com/cinemakalo/rodaje-h2026-clima/desarrollo-h2026/";
 const LIMITE=45*60*1000;
 
 const ruta=rutas[key];
@@ -331,6 +331,18 @@ function mostrarFuente(f){
   );
 }
 
+function afectacion(i){
+  if(key!=="barcelona-les")return "";
+  const via=normalizarVia(i.via);
+  const sentido=normalizarTexto(i.sentido||((String(i.descripcion||"").match(/Sentit\s+([^|]+)/i)||[])[1]));
+  if(via==="A2"){
+    if(/\b(barcelona|est|este)\b/.test(sentido))return "Sentido contrario probable · tramo pendiente de verificar";
+    if(/\b(lleida|oest|oeste|zaragoza)\b/.test(sentido))return "Sentido de viaje probable · tramo pendiente de verificar";
+    if(/ambdos|ambos|both/.test(sentido))return "Ambos sentidos · tramo pendiente de verificar";
+  }
+  return "Afectación al recorrido pendiente de verificar";
+}
+
 function mostrarIncidencia(i){
 
   const box=add("div","",report);
@@ -341,6 +353,7 @@ function mostrarIncidencia(i){
   add("strong",simbolo+" "+i.via,box);
   add("p",i.titulo||"Incidencia sin clasificar",box);
   add("small",i.descripcion||"",box);
+  if(afectacion(i))add("p",afectacion(i),box);
 
   add("p",
     "Fuente: "+fuentes[i.origen].nombre+
@@ -438,7 +451,7 @@ function mostrar(){
     simbolo="🟢";
   }
 
-  icon.textContent=simbolo+(antiguo&&simbolo!=="🔵"?" 🔵":"")+(incompleto&&simbolo!=="⚪"?" ⚪":"");
+  icon.textContent=simbolo+(antiguo&&simbolo!=="🔵"?" 🔵":"")+((incompleto||coberturaPendiente||noIdentificadas)&&simbolo!=="⚪"?" ⚪":"");
 
   card.title=
     "Consultar incidencias"+
