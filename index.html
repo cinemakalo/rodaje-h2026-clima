@@ -15,7 +15,7 @@
 }
 .card .line {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-start;
   gap: 10px;
@@ -32,13 +32,13 @@
   margin-top: 2px;
 }
 .card .status {
-  display: none;
+  display: block;
 }
 </style>
 </head>
 <body>
 <div class="card" role="status" aria-live="polite">
-  <div class="line"><span class="place" id="place">GUISSONA · 08 DIC</span><span class="temp" id="temp">— / — °C</span><span class="detail" id="snow">❄ — cm</span><span class="detail" id="wind">↗ — km/h</span></div>
+  <div class="line"><span class="place" id="place">GUISSONA · 08 DIC</span><span class="temp" id="temp">— / — °C</span><span class="detail" id="snow">❄ — cm</span><span class="detail" id="rain">☂ — mm</span><span class="detail" id="wind">↗ — km/h</span></div>
   <div class="status" id="status">Consultando previsión…</div>
 </div>
 <div class="source">Datos: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></div>
@@ -53,16 +53,17 @@ const sites={
 };
 const params=new URLSearchParams(location.search);
 const key=params.get('site')||'guissona';
-const loc=sites[key]||sites.guissona;
+const loc=sites[key];
 const date=params.get('date')||'2026-12-08';
 const validDate=/^\d{4}-\d{2}-\d{2}$/.test(date)&&!Number.isNaN(Date.parse(date+'T00:00:00Z'));
 const el=id=>document.getElementById(id);
 const displayDate=validDate?new Date(date+'T12:00:00Z').toLocaleDateString('es-ES',{day:'2-digit',month:'short',timeZone:'UTC'}).toUpperCase():'FECHA INVÁLIDA';
-el('place').textContent=loc.label+' · '+displayDate;
+el('place').textContent=(loc?loc.label:'LOCALIZACIÓN PENDIENTE')+' · '+displayDate;
 async function load(){
+ if(!loc){el('status').textContent='Localización sin coordenadas verificadas';return;}
  if(!validDate){el('status').textContent='Fecha inválida';return;}
  const url=new URL('https://api.open-meteo.com/v1/forecast');
- const fields={latitude:loc.lat,longitude:loc.lon,timezone:'Europe/Madrid',forecast_days:16,daily:'temperature_2m_min,temperature_2m_max,snowfall_sum,wind_speed_10m_max'};
+ const fields={latitude:loc.lat,longitude:loc.lon,timezone:'Europe/Madrid',forecast_days:16,daily:'temperature_2m_min,temperature_2m_max,snowfall_sum,rain_sum,wind_speed_10m_max'};
  Object.entries(fields).forEach(([k,v])=>url.searchParams.set(k,String(v)));
  try{
   const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);
@@ -70,9 +71,10 @@ async function load(){
   if(idx<0){el('status').textContent='Previsión aún no disponible';return;}
   const d=j.daily;
   const fmt=(v,digits=0)=>Number.isFinite(v)?Number(v).toFixed(digits).replace(/\.0$/,''):'—';
-  el('temp').textContent=fmt(d.temperature_2m_min[idx])+'° / '+fmt(d.temperature_2m_max[idx])+' °C';
-  el('snow').textContent='❄ Nieve: '+fmt(d.snowfall_sum[idx],1)+' cm';
-  el('wind').textContent='↗ Viento: '+fmt(d.wind_speed_10m_max[idx])+' km/h';
+  el('temp').textContent=fmt(d.temperature_2m_min?.[idx])+'° / '+fmt(d.temperature_2m_max?.[idx])+' °C';
+  el('snow').textContent='❄ Nieve: '+fmt(d.snowfall_sum?.[idx],1)+' cm';
+  el('rain').textContent='☂ Lluvia: '+fmt(d.rain_sum?.[idx],1)+' mm';
+  el('wind').textContent='↗ Viento: '+fmt(d.wind_speed_10m_max?.[idx])+' km/h';
   el('status').textContent='Previsión orientativa · '+date;
  }catch(e){el('status').textContent='No se pudo cargar la previsión';el('status').classList.add('error');}
 }
