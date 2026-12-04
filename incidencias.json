@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-04T19:39:09.605100+00:00",
-  "fecha_fuente": "Fri, 04 Dec 2026 20:37:02 CET",
+  "actualizado": "2026-12-04T19:49:05.388451+00:00",
+  "fecha_fuente": "Fri, 04 Dec 2026 20:47:03 CET",
   "incidencias": [
     {
       "via": "A-2",
@@ -11,7 +11,7 @@
     {
       "via": "A-2",
       "titulo": "OBRES. Circulació amb retencions (Retenció)",
-      "descripcion": "A-2 | JORBA | Sentit Oest cap a LLEIDA-UN CARRIL TALLAT | Punt km. 545-548 | 15:46",
+      "descripcion": "A-2 | JORBA | Sentit Oest cap a LLEIDA-UN CARRIL TALLAT | Punt km. 545-546 | 20:37",
       "estado": "amarillo"
     },
     {
@@ -449,7 +449,7 @@
     {
       "via": "C-17",
       "titulo": "CIRCULACIÓ. Circulació amb retencions (Retenció)",
-      "descripcion": "C-17 | RIPOLL | Sentit Nord cap a RIBES DE FRESER | Punt km. 93-88 | 18:45",
+      "descripcion": "C-17 | RIPOLL | Sentit Nord cap a RIBES DE FRESER | Punt km. 93-90 | 20:38",
       "estado": "amarillo"
     },
     {
