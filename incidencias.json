@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-04T22:39:05.468982+00:00",
-  "fecha_fuente": "Fri, 04 Dec 2026 23:37:02 CET",
+  "actualizado": "2026-12-04T22:49:05.700512+00:00",
+  "fecha_fuente": "Fri, 04 Dec 2026 23:47:02 CET",
   "incidencias": [
     {
       "via": "A-2",
@@ -22,14 +22,14 @@
     },
     {
       "via": "A-2",
-      "titulo": "BOIRA. Boira densa (Meteorologia)",
-      "descripcion": "A-2 | MONTMANEU | Sentit Ambdós sentits | Punt km. 535-515 | 17:48",
+      "titulo": "SENYALITZACIÓ HORITZONTAL. Calçada restringida (Obres)",
+      "descripcion": "A-2 | SILS | Sentit Ambdós sentits | Punt km. 694-735 | 17:45",
       "estado": "amarillo"
     },
     {
       "via": "A-2",
-      "titulo": "SENYALITZACIÓ HORITZONTAL. Calçada restringida (Obres)",
-      "descripcion": "A-2 | SILS | Sentit Ambdós sentits | Punt km. 694-735 | 17:45",
+      "titulo": "BOIRA. Boira densa (Meteorologia)",
+      "descripcion": "A-2 | MONTMANEU | Sentit Ambdós sentits | Punt km. 535-515 | 17:48",
       "estado": "amarillo"
     },
     {
@@ -54,12 +54,6 @@
       "via": "AP-2",
       "titulo": "REPARACIÓ DE FERM. Calçada restringida (Obres)",
       "descripcion": "AP-2 | MONTBLANC | Sentit Est cap a BARCELONA | Punt km. 191-192.5 | 10:31",
-      "estado": "amarillo"
-    },
-    {
-      "via": "AP-7",
-      "titulo": "AVARIA. Circulació intensa (Retenció)",
-      "descripcion": "AP-7 | PAPIOL | Sentit Nord cap a GIRONA-UN CARRIL TALLAT | Punt km. 161-161.5 | 21:02",
       "estado": "amarillo"
     },
     {
@@ -395,13 +389,13 @@
     {
       "via": "C-16",
       "titulo": "CIRCULACIÓ. Circulació amb retencions (Retenció)",
-      "descripcion": "C-16 | CERCS | Sentit Nord cap a PUIGCERDÀ | Punt km. 108-105 | 18:56",
+      "descripcion": "C-16 | CERCS | Sentit Nord cap a PUIGCERDÀ | Punt km. 108-105 | 23:46",
       "estado": "amarillo"
     },
     {
       "via": "C-16",
       "titulo": "CIRCULACIÓ. Circulació amb retencions (Retenció)",
-      "descripcion": "C-16 | BAGÀ | Sentit Nord cap a PUIGCERDÀ | Punt km. 116.5-113 | 18:58",
+      "descripcion": "C-16 | BAGÀ | Sentit Nord cap a PUIGCERDÀ | Punt km. 116.5-113 | 23:46",
       "estado": "amarillo"
     },
     {
