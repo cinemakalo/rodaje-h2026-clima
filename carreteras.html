@@ -438,7 +438,7 @@ function mostrar(){
     simbolo="🟢";
   }
 
-  icon.textContent=simbolo;
+  icon.textContent=simbolo+(antiguo&&simbolo!=="🔵"?" 🔵":"")+(incompleto&&simbolo!=="⚪"?" ⚪":"");
 
   card.title=
     "Consultar incidencias"+
@@ -495,7 +495,7 @@ function mostrar(){
   }
 
   add("p",
-    simbolo+" "+items.length+
+    icon.textContent+" "+items.length+
     " incidencias notificadas",
     report
   );
