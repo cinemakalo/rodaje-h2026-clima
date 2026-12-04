@@ -1,0 +1,183 @@
+{
+  "version": "PDR V9 / Localitzacion PRV9",
+  "base": "HOT-01",
+  "alojamientos": [
+    {
+      "id": "HOT-01",
+      "nombre": "Juan Canejan",
+      "poblacion": "Les",
+      "estado": "confirmado",
+      "direccion": "C. de San Jaime, 27, 25540 Les, Lleida",
+      "mapa": "https://maps.app.goo.gl/VpFEvYBTPi5Xgyuz5"
+    },
+    {
+      "nombre": "Casa Es Neres",
+      "poblacion": "Les",
+      "estado": "pendiente",
+      "mapa": "https://maps.app.goo.gl/csH8miqv19uwnKqy7"
+    },
+    {
+      "nombre": "Talabart",
+      "poblacion": "Les",
+      "estado": "pendiente",
+      "mapa": "https://maps.app.goo.gl/2cKhBpdCekAAFBUX6"
+    },
+    {
+      "nombre": "Hostal Universitat",
+      "poblacion": "Cervera",
+      "estado": "pendiente",
+      "mapa": "https://maps.app.goo.gl/HK6iroE5DSTcGeXv9"
+    },
+    {
+      "nombre": "Cal Piteu",
+      "poblacion": "Guissona",
+      "estado": "pendiente"
+    },
+    {
+      "nombre": "Blanc i Negre 2",
+      "poblacion": "Agramunt",
+      "estado": "pendiente",
+      "mapa": "https://maps.app.goo.gl/rxKJE1usZHyzTmaQ9"
+    },
+    {
+      "nombre": "Hostal Nobadis",
+      "poblacion": "Cervera",
+      "estado": "pendiente",
+      "mapa": "https://maps.app.goo.gl/xKvwrXWiQ19TdsRWA"
+    }
+  ],
+  "localizaciones": [
+    {
+      "id": "LOC-01",
+      "nombre": "Aiguamòg – Casa Maria",
+      "estado": "confirmado",
+      "direccion": "Diseminado Tredos, 7, 25598, Lleida",
+      "place_id": "ChIJgbzDoL2iqBIRKboftWu0SFM",
+      "mapa": "https://www.google.com/maps/place/?q=place_id:ChIJgbzDoL2iqBIRKboftWu0SFM",
+      "coordenadas": null,
+      "aparcamiento": null,
+      "acceso_camiones": null
+    },
+    {
+      "id": "LOC-02",
+      "nombre": "Aiguamòg – Rierol",
+      "estado": "pendiente",
+      "coordenadas": null,
+      "aparcamiento": null,
+      "acceso_camiones": null
+    },
+    {
+      "id": "LOC-03",
+      "nombre": "Artiga de Lin",
+      "estado": "pendiente",
+      "coordenadas": null,
+      "aparcamiento": null,
+      "acceso_camiones": null
+    },
+    {
+      "id": "LOC-04",
+      "nombre": "Toran",
+      "estado": "pendiente",
+      "coordenadas": null,
+      "aparcamiento": null,
+      "acceso_camiones": null
+    },
+    {
+      "id": "LOC-05",
+      "nombre": "Ares de Sus",
+      "estado": "pendiente",
+      "coordenadas": null,
+      "aparcamiento": null,
+      "acceso_camiones": null
+    },
+    {
+      "id": "LOC-06",
+      "nombre": "Guissona – Pou",
+      "estado": "pendiente",
+      "coordenadas": null,
+      "aparcamiento": null,
+      "acceso_camiones": null
+    }
+  ],
+  "jornadas": [
+    {
+      "fecha": "2026-12-09",
+      "tipo": "traslado",
+      "origen": "Barcelona",
+      "destino": "HOT-01"
+    },
+    {
+      "fecha": "2026-12-10",
+      "jornada": 1,
+      "localizaciones": [
+        "LOC-02",
+        "LOC-01"
+      ],
+      "horario": "07:00–17:00",
+      "convocatoria": null,
+      "orden_desplazamientos_confirmado": false
+    },
+    {
+      "fecha": "2026-12-11",
+      "jornada": 2,
+      "localizaciones": [
+        "LOC-03"
+      ],
+      "horario": "07:15–17:00"
+    },
+    {
+      "fecha": "2026-12-12",
+      "jornada": 3,
+      "localizaciones": [
+        "LOC-01"
+      ],
+      "horario": "09:30–18:00"
+    },
+    {
+      "fecha": "2026-12-13",
+      "jornada": 4,
+      "localizaciones": [
+        "LOC-04"
+      ],
+      "horario": "16:00–23:00"
+    },
+    {
+      "fecha": "2026-12-16",
+      "jornada": 5,
+      "localizaciones": [
+        "LOC-05"
+      ],
+      "horario": "09:45–17:45"
+    },
+    {
+      "fecha": "2026-12-17",
+      "jornada": 6,
+      "localizaciones": [
+        "LOC-01"
+      ],
+      "horario": "07:15–17:15"
+    },
+    {
+      "fecha": "2026-12-18",
+      "jornada": 7,
+      "localizaciones": [
+        "LOC-01"
+      ],
+      "horario": "09:15–21:15",
+      "traslado": "Guissona"
+    },
+    {
+      "fecha": "2026-12-19",
+      "jornada": 8,
+      "localizaciones": [
+        "LOC-06"
+      ],
+      "horario": "09:15–18:45"
+    }
+  ],
+  "reserva": [
+    "Bossòst",
+    "Vilamòs",
+    "Santa Margarida"
+  ]
+}
