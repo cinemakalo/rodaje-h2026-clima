@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-04T12:19:06.994246+00:00",
-  "fecha_fuente": "Fri, 04 Dec 2026 13:17:03 CET",
+  "actualizado": "2026-12-04T12:29:06.365037+00:00",
+  "fecha_fuente": "Fri, 04 Dec 2026 13:27:02 CET",
   "incidencias": [
     {
       "via": "A-2",
@@ -41,7 +41,7 @@
     {
       "via": "A-2",
       "titulo": "ACCIDENT. Calçada tallada (Retenció)",
-      "descripcion": "A-2 | AIGUAVIVA | Sentit Nord cap a GIRONA | Punt km. 707.8-705 | 12:59",
+      "descripcion": "A-2 | AIGUAVIVA | Sentit Nord cap a GIRONA | Punt km. 707.8-703 | 13:25",
       "estado": "rojo"
     },
     {
@@ -184,8 +184,8 @@
     },
     {
       "via": "B-20",
-      "titulo": "CIRCULACIÓ. Circulació amb retencions (Retenció)",
-      "descripcion": "B-20 | SANTA COLOMA DE GRAMENET | Sentit Sud cap a BARCELONA | Punt km. 17-18 | 12:48",
+      "titulo": "CIRCULACIÓ. Circulació amb congestió (Retenció)",
+      "descripcion": "B-20 | SANTA COLOMA DE GRAMENET | Sentit Sud cap a BARCELONA | Punt km. 17-18.5 | 13:22",
       "estado": "amarillo"
     },
     {
@@ -562,12 +562,6 @@
     },
     {
       "via": "C-25",
-      "titulo": "TREBALLS D'ENLLUMENAT. Calçada restringida (Obres)",
-      "descripcion": "C-25 | SANT JULIÀ DE VILATORTA | Sentit Ambdós sentits cap a TÚNEL ROMEGATS | Punt km. 192-192.5 | 20:20",
-      "estado": "amarillo"
-    },
-    {
-      "via": "C-25",
       "titulo": "TREBALLS DE MANTENIMENT. Calçada restringida (Obres)",
       "descripcion": "C-25 | MANRESA | Sentit Est cap a GIRONA | Punt km. 130-131 | 16:08",
       "estado": "amarillo"
@@ -588,6 +582,12 @@
       "via": "C-25",
       "titulo": "SENYALITZACIÓ HORITZONTAL. Calçada restringida (Obres)",
       "descripcion": "C-25 | RIUDELLOTS DE LA SELVA | Sentit Ambdós sentits | Punt km. 237.5-244.4 | 07:30",
+      "estado": "amarillo"
+    },
+    {
+      "via": "C-25",
+      "titulo": "TREBALLS D'ENLLUMENAT. Calçada restringida (Obres)",
+      "descripcion": "C-25 | SANT JULIÀ DE VILATORTA | Sentit Ambdós sentits cap a TÚNEL ROMEGATS | Punt km. 192-192.5 | 20:20",
       "estado": "amarillo"
     },
     {
