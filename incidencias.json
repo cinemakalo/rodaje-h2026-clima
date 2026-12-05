@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-05T11:29:06.631343+00:00",
-  "fecha_fuente": "Sat, 05 Dec 2026 12:27:02 CET",
+  "actualizado": "2026-12-05T11:39:05.707302+00:00",
+  "fecha_fuente": "Sat, 05 Dec 2026 12:37:02 CET",
   "incidencias": [
     {
       "via": "A-2",
@@ -77,7 +77,7 @@
     {
       "via": "AP-7",
       "titulo": "ACCIDENT. Circulació amb retencions (Retenció)",
-      "descripcion": "AP-7 | CASTELLBISBAL | Sentit Sud cap a TARRAGONA-VEHICLES AL VORAL | Punt km. 168.5-163 | 12:25",
+      "descripcion": "AP-7 | CASTELLBISBAL | Sentit Sud cap a TARRAGONA-VEHICLES AL VORAL | Punt km. 168.5-163.5 | 12:34",
       "estado": "amarillo"
     },
     {
@@ -454,6 +454,12 @@
     },
     {
       "via": "C-16",
+      "titulo": "CIRCULACIÓ. Circulació amb retencions (Retenció)",
+      "descripcion": "C-16 | CERCS | Sentit Nord cap a BAGÀ | Punt km. 107.5-106 | 12:27",
+      "estado": "amarillo"
+    },
+    {
+      "via": "C-16",
       "titulo": "CIRCULACIÓ.   (Cons)",
       "descripcion": "C-16 | BERGA | Sentit Nord cap a CERCS | Punt km. 96.5-100.8 | 09:58",
       "estado": "amarillo"
@@ -510,12 +516,6 @@
       "via": "C-17",
       "titulo": "OBRES EN GENERAL. Calçada restringida (Obres)",
       "descripcion": "C-17 | MOLLET DEL VALLÈS | Sentit Nord cap a VIC | Punt km. 10-13 | 09:16",
-      "estado": "amarillo"
-    },
-    {
-      "via": "C-17",
-      "titulo": "CIRCULACIÓ. Circulació amb retencions (Retenció)",
-      "descripcion": "C-17 | GARRIGA | Sentit Nord cap a VIC | Punt km. 33-31 | 10:52",
       "estado": "amarillo"
     },
     {
