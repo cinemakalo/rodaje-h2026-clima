@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-05T06:09:10.012332+00:00",
-  "fecha_fuente": "Sat, 05 Dec 2026 07:07:02 CET",
+  "actualizado": "2026-12-05T06:19:04.477846+00:00",
+  "fecha_fuente": "Sat, 05 Dec 2026 07:17:02 CET",
   "incidencias": [
     {
       "via": "A-2",
@@ -504,6 +504,12 @@
       "via": "C-25",
       "titulo": "TREBALLS DE MANTENIMENT. Calçada restringida (Obres)",
       "descripcion": "C-25 | MANRESA | Sentit Est cap a GIRONA | Punt km. 130-131 | 16:08",
+      "estado": "amarillo"
+    },
+    {
+      "via": "C-25",
+      "titulo": "INCENDI DE VEHICLE. Circulació amb congestió (Retenció)",
+      "descripcion": "C-25 | SALLENT | Sentit Est cap a VIC-UN CARRIL TALLAT | Punt km. 142.8-141 | 07:11",
       "estado": "amarillo"
     },
     {
