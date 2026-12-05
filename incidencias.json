@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-05T08:39:05.704817+00:00",
-  "fecha_fuente": "Sat, 05 Dec 2026 09:37:02 CET",
+  "actualizado": "2026-12-05T08:49:05.131306+00:00",
+  "fecha_fuente": "Sat, 05 Dec 2026 09:47:02 CET",
   "incidencias": [
     {
       "via": "A-2",
@@ -35,7 +35,7 @@
     {
       "via": "A-2",
       "titulo": "OBRES. Circulació amb retencions (Retenció)",
-      "descripcion": "A-2 | JORBA | Sentit Oest cap a LLEIDA-UN CARRIL TALLAT | Punt km. 545-547.5 | 09:21",
+      "descripcion": "A-2 | JORBA | Sentit Oest cap a LLEIDA-UN CARRIL TALLAT | Punt km. 545-547 | 09:38",
       "estado": "amarillo"
     },
     {
@@ -508,8 +508,8 @@
     },
     {
       "via": "C-25",
-      "titulo": "INCENDI DE VEHICLE. Circulació amb congestió (Retenció)",
-      "descripcion": "C-25 | SALLENT | Sentit Est cap a VIC-UN CARRIL OBERT | Punt km. 142.8-141 | 09:33",
+      "titulo": "RETIRADA DE VEHICLE. Circulació intensa (Retenció)",
+      "descripcion": "C-25 | SALLENT | Sentit Est cap a VIC-UN CARRIL TALLAT | Punt km. 142.8-141 | 09:40",
       "estado": "amarillo"
     },
     {
