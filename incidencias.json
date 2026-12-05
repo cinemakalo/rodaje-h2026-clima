@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-05T11:39:05.707302+00:00",
-  "fecha_fuente": "Sat, 05 Dec 2026 12:37:02 CET",
+  "actualizado": "2026-12-05T11:49:05.277019+00:00",
+  "fecha_fuente": "Sat, 05 Dec 2026 12:47:02 CET",
   "incidencias": [
     {
       "via": "A-2",
@@ -70,14 +70,14 @@
     },
     {
       "via": "AP-7",
-      "titulo": "CIRCULACIÓ. Circulació amb retencions (Retenció)",
-      "descripcion": "AP-7 | VILALBA SASSERRA | Sentit Nord cap a GIRONA | Punt km. 116-118 | 10:58",
+      "titulo": "CIRCULACIÓ. Circulació intensa (Retenció)",
+      "descripcion": "AP-7 | VILALBA SASSERRA | Sentit Nord cap a GIRONA | Punt km. 116-118 | 12:38",
       "estado": "amarillo"
     },
     {
       "via": "AP-7",
-      "titulo": "ACCIDENT. Circulació amb retencions (Retenció)",
-      "descripcion": "AP-7 | CASTELLBISBAL | Sentit Sud cap a TARRAGONA-VEHICLES AL VORAL | Punt km. 168.5-163.5 | 12:34",
+      "titulo": "RETIRADA DE VEHICLE. Circulació amb retencions (Retenció)",
+      "descripcion": "AP-7 | CASTELLBISBAL | Sentit Sud cap a TARRAGONA-VEHICLES AL VORAL | Punt km. 168.5-163.5 | 12:42",
       "estado": "amarillo"
     },
     {
@@ -155,7 +155,7 @@
     {
       "via": "B-20",
       "titulo": "CIRCULACIÓ. Circulació amb retencions (Retenció)",
-      "descripcion": "B-20 | BARCELONA | Sentit Nord cap a NUS TRINITAT | Punt km. 13.5-11.5 | 11:29",
+      "descripcion": "B-20 | BARCELONA | Sentit Nord cap a NUS TRINITAT | Punt km. 13.5-9.5 | 12:44",
       "estado": "amarillo"
     },
     {
