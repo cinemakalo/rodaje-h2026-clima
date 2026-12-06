@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-06T22:39:06.294521+00:00",
-  "fecha_fuente": "Sun, 06 Dec 2026 23:37:02 CET",
+  "actualizado": "2026-12-06T22:49:05.255098+00:00",
+  "fecha_fuente": "Sun, 06 Dec 2026 23:47:02 CET",
   "incidencias": [
     {
       "via": "A-2",
@@ -22,9 +22,9 @@
     },
     {
       "via": "A-2",
-      "titulo": "ACCIDENT. Calçada tallada (Retenció)",
-      "descripcion": "A-2 | CASTELLBISBAL | Sentit Oest cap a LLEIDA | Punt km. 591-592 | 23:14",
-      "estado": "rojo"
+      "titulo": "ACCIDENT. Circulació amb retencions (Retenció)",
+      "descripcion": "A-2 | CASTELLBISBAL | Sentit Oest cap a LLEIDA-UN CARRIL OBERT | Punt km. 591-592 | 23:40",
+      "estado": "amarillo"
     },
     {
       "via": "A-2",
