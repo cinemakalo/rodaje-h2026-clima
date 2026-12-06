@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-06T23:39:05.987839+00:00",
-  "fecha_fuente": "Mon, 07 Dec 2026 00:37:02 CET",
+  "actualizado": "2026-12-06T23:49:04.648097+00:00",
+  "fecha_fuente": "Mon, 07 Dec 2026 00:47:02 CET",
   "incidencias": [
     {
       "via": "A-2",
@@ -18,12 +18,6 @@
       "via": "A-2",
       "titulo": "ESLLAVISSADA. Calçada restringida (Obres)",
       "descripcion": "A-2 | ARGENÇOLA | Sentit Oest cap a LLEIDA | Punt km. 536-535 | 19:57",
-      "estado": "amarillo"
-    },
-    {
-      "via": "A-2",
-      "titulo": "ACCIDENT. Circulació intensa (Retenció)",
-      "descripcion": "A-2 | CASTELLBISBAL | Sentit Oest cap a LLEIDA-UN CARRIL TALLAT | Punt km. 591-591.5 | 00:03",
       "estado": "amarillo"
     },
     {
@@ -46,6 +40,12 @@
     },
     {
       "via": "AP-2",
+      "titulo": "BOIRA. Boira densa (Meteorologia)",
+      "descripcion": "AP-2 | CASTELLDANS | Sentit Ambdós sentits cap a VELOCITAT MÀXIMA 80 km/h | Punt km. 154-160.1 | 23:15",
+      "estado": "amarillo"
+    },
+    {
+      "via": "AP-2",
       "titulo": "REPARACIÓ DE FERM. Calçada restringida (Obres)",
       "descripcion": "AP-2 | CABRA DEL CAMP | Sentit Oest cap a LLEIDA | Punt km. 205.5-205 | 13:44",
       "estado": "amarillo"
@@ -54,12 +54,6 @@
       "via": "AP-2",
       "titulo": "REPARACIÓ DE FERM. Calçada restringida (Obres)",
       "descripcion": "AP-2 | MONTBLANC | Sentit Est cap a BARCELONA | Punt km. 191-192.5 | 10:31",
-      "estado": "amarillo"
-    },
-    {
-      "via": "AP-2",
-      "titulo": "BOIRA. Boira densa (Meteorologia)",
-      "descripcion": "AP-2 | CASTELLDANS | Sentit Ambdós sentits cap a VELOCITAT MÀXIMA 80 km/h | Punt km. 154-160.1 | 23:15",
       "estado": "amarillo"
     },
     {
