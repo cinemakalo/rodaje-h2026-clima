@@ -37,6 +37,30 @@ const key=params.get("ruta")||params.get("site")||"aiguamog";
 const detail=params.get("detalle")==="1";
 
 const rutas={
+  "les-aiguamog":{
+    nombre:"LES → AIGUAMÒG",
+    vias:["N-230","C-28"],
+    tramos:{},
+    fuentes:["transit"],
+    coberturaPendiente:true,
+    aviso:"N-230 y C-28: selección provisional, sin filtros kilométricos. Accesos locales pendientes de verificar."
+  },
+  "les-artiga":{
+    nombre:"LES → ARTIGA DE LIN",
+    vias:["N-230"],
+    tramos:{},
+    fuentes:["transit"],
+    coberturaPendiente:true,
+    aviso:"N-230: selección provisional. Acceso local y puntos kilométricos pendientes de verificar."
+  },
+  "les-toran":{
+    nombre:"LES → TORAN",
+    vias:["N-230"],
+    tramos:{},
+    fuentes:["transit"],
+    coberturaPendiente:true,
+    aviso:"N-230: selección provisional. Acceso local y puntos kilométricos pendientes de verificar."
+  },
   aiguamog:{
     nombre:"GUISSONA → AIGUAMÒG",
     vias:["L-313a","L-313","C-1412a","C-14","C-1412b","C-13","N-260","C-28"],
@@ -422,7 +446,7 @@ function mostrar(){
        Number(f.datos.registros_sin_via)>0
   );
 
-  const coberturaPendiente=key==="barcelona-les";
+  const coberturaPendiente=key==="barcelona-les" || ruta.coberturaPendiente===true;
 
   let simbolo="⚪";
 
