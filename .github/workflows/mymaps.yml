@@ -1,0 +1,30 @@
+name: Sincronización My Maps
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '4,19,34,49 * * * *'
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comprobar fuente y capas sin publicar datos
+        run: |
+          python - <<'PY'
+          import urllib.request, zipfile, io, xml.etree.ElementTree as ET
+          url = 'https://www.google.com/maps/d/u/1/kml?mid=1v8u6IGZrQEtH6fOneOmB7vAY0MpGuIE'
+          with urllib.request.urlopen(url, timeout=40) as r:
+              data = r.read(20000000)
+          if zipfile.is_zipfile(io.BytesIO(data)):
+              with zipfile.ZipFile(io.BytesIO(data)) as z:
+                  data = z.read(next(n for n in z.namelist() if n.endswith('.kml')))
+          root = ET.fromstring(data)
+          ns = {'k':'http://www.opengis.net/kml/2.2'}
+          points = root.findall('.//k:Placemark', ns)
+          if not points:
+              raise RuntimeError('No se encontraron marcadores en la fuente')
+          print('Marcadores disponibles:', len(points))
+          for folder in root.findall('.//k:Folder', ns):
+              print('Capa:', folder.findtext('k:name', default='', namespaces=ns), '| Marcadores:', len(folder.findall('.//k:Placemark', ns)))
+          PY
