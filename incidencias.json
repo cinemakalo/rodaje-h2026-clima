@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-06T18:19:10.079000+00:00",
-  "fecha_fuente": "Sun, 06 Dec 2026 19:17:02 CET",
+  "actualizado": "2026-12-06T18:29:06.039071+00:00",
+  "fecha_fuente": "Sun, 06 Dec 2026 19:27:02 CET",
   "incidencias": [
     {
       "via": "A-2",
@@ -136,9 +136,9 @@
     },
     {
       "via": "B-20",
-      "titulo": "RETIRADA DE VEHICLE. Calçada tallada (Retenció)",
-      "descripcion": "B-20 | BADALONA | Sentit Sud cap a BARCELONA | Punt km. 21.5-22.5 | 19:13",
-      "estado": "rojo"
+      "titulo": "RETIRADA DE VEHICLE. Circulació amb congestió (Retenció)",
+      "descripcion": "B-20 | BADALONA | Sentit Sud cap a BARCELONA-VEHICLES AL VORAL | Punt km. 21.5-22.5 | 19:25",
+      "estado": "amarillo"
     },
     {
       "via": "B-20",
@@ -761,7 +761,7 @@
     {
       "via": "C-58",
       "titulo": "CIRCULACIÓ. Circulació amb retencions (Retenció)",
-      "descripcion": "C-58 | BARCELONA | Sentit Sud cap a NUS TRINITAT | Punt km. 0-2 | 19:00",
+      "descripcion": "C-58 | BARCELONA | Sentit Sud cap a NUS TRINITAT | Punt km. 0-1 | 19:22",
       "estado": "amarillo"
     },
     {
