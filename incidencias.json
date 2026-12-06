@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-06T16:19:06.600945+00:00",
-  "fecha_fuente": "Sun, 06 Dec 2026 17:17:02 CET",
+  "actualizado": "2026-12-06T16:29:06.531855+00:00",
+  "fecha_fuente": "Sun, 06 Dec 2026 17:27:02 CET",
   "incidencias": [
     {
       "via": "A-2",
@@ -598,8 +598,8 @@
     },
     {
       "via": "C-33",
-      "titulo": "ACCIDENT. Circulació amb congestió (Retenció)",
-      "descripcion": "C-33 | BARCELONA | Sentit Sud cap a NUS TRINITAT-UN CARRIL TALLAT | Punt km. 78-80 | 16:59",
+      "titulo": "CIRCULACIÓ. Circulació amb congestió (Retenció)",
+      "descripcion": "C-33 | BARCELONA | Sentit Sud cap a NUS TRINITAT | Punt km. 78-81.5 | 17:23",
       "estado": "amarillo"
     },
     {
