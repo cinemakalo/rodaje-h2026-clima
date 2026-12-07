@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-07T12:09:05.779360+00:00",
-  "fecha_fuente": "Mon, 07 Dec 2026 13:07:02 CET",
+  "actualizado": "2026-12-07T12:19:06.278521+00:00",
+  "fecha_fuente": "Mon, 07 Dec 2026 13:17:02 CET",
   "incidencias": [
     {
       "via": "A-2",
@@ -106,8 +106,8 @@
     },
     {
       "via": "B-10",
-      "titulo": "CIRCULACIÓ. Circulació amb congestió (Retenció)",
-      "descripcion": "B-10 | BARCELONA | Sentit Sud cap a NUS LLOBREGAT | Punt km. 13-8 | 12:38",
+      "titulo": "CIRCULACIÓ. Circulació amb retencions (Retenció)",
+      "descripcion": "B-10 | BARCELONA | Sentit Sud cap a NUS LLOBREGAT | Punt km. 10-8 | 13:14",
       "estado": "amarillo"
     },
     {
@@ -575,7 +575,7 @@
     {
       "via": "C-33",
       "titulo": "CIRCULACIÓ. Circulació amb retencions (Retenció)",
-      "descripcion": "C-33 | BARCELONA | Sentit Sud cap a NUS TRINITAT | Punt km. 77-81 | 11:24",
+      "descripcion": "C-33 | BARCELONA | Sentit Sud cap a NUS TRINITAT | Punt km. 77-80 | 13:15",
       "estado": "amarillo"
     },
     {
