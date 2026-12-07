@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-06T23:07:09.089176+00:00",
-  "fecha_fuente": "Mon, 07 Dec 2026 00:07:02 CET",
+  "actualizado": "2026-12-07T00:32:21.511441+00:00",
+  "fecha_fuente": "Mon, 07 Dec 2026 01:32:02 CET",
   "incidencias": [
     {
       "via": "A-2",
@@ -33,12 +33,6 @@
       "estado": "rojo"
     },
     {
-      "via": "A-2",
-      "titulo": "ACCIDENT. Circulació intensa (Retenció)",
-      "descripcion": "A-2 | CASTELLBISBAL | Sentit Oest cap a LLEIDA-UN CARRIL TALLAT | Punt km. 591-591.5 | 00:03",
-      "estado": "amarillo"
-    },
-    {
       "via": "A-26",
       "titulo": "SENYALITZACIÓ HORITZONTAL. Calçada restringida (Obres)",
       "descripcion": "A-26 | BESALÚ | Sentit Ambdós sentits cap a Horari diürn i nocturn de 22:00 a 06:00 | Punt km. 63-84 | 08:00",
@@ -46,14 +40,20 @@
     },
     {
       "via": "AP-2",
-      "titulo": "BOIRA. Boira densa (Meteorologia)",
-      "descripcion": "AP-2 | CASTELLDANS | Sentit Ambdós sentits cap a VELOCITAT MÀXIMA 80 km/h | Punt km. 154-160.1 | 23:15",
+      "titulo": "REPARACIÓ DE FERM. Calçada restringida (Obres)",
+      "descripcion": "AP-2 | MONTBLANC | Sentit Est cap a BARCELONA | Punt km. 191-192.5 | 10:31",
       "estado": "amarillo"
     },
     {
       "via": "AP-2",
-      "titulo": "REPARACIÓ DE FERM. Calçada restringida (Obres)",
-      "descripcion": "AP-2 | MONTBLANC | Sentit Est cap a BARCELONA | Punt km. 191-192.5 | 10:31",
+      "titulo": "BOIRA. Boira densa (Meteorologia)",
+      "descripcion": "AP-2 | AITONA | Sentit Ambdós sentits | Punt km. 121-150 | 01:11",
+      "estado": "amarillo"
+    },
+    {
+      "via": "AP-2",
+      "titulo": "BOIRA. Boira molt densa (Meteorologia)",
+      "descripcion": "AP-2 | CASTELLDANS | Sentit Ambdós sentits cap a UN CARRIL TALLAT I VELOCITAT MÀXIMA 60 km/h | Punt km. 154-160.1 | 00:56",
       "estado": "amarillo"
     },
     {
