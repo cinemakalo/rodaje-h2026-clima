@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-07T09:59:05.373129+00:00",
-  "fecha_fuente": "Mon, 07 Dec 2026 10:57:02 CET",
+  "actualizado": "2026-12-07T10:09:11.097874+00:00",
+  "fecha_fuente": "Mon, 07 Dec 2026 11:07:02 CET",
   "incidencias": [
     {
       "via": "A-2",
@@ -76,8 +76,8 @@
     },
     {
       "via": "AP-2",
-      "titulo": "BOIRA. Boira densa (Meteorologia)",
-      "descripcion": "AP-2 | CASTELLDANS | Sentit Ambdós sentits cap a VELOCITAT MÀXIMA 80/km/h | Punt km. 154-160.1 | 07:45",
+      "titulo": "BOIRA. Boira (Meteorologia)",
+      "descripcion": "AP-2 | CASTELLDANS | Sentit Ambdós sentits cap a VELOCITAT MÀXIMA 100 km//h | Punt km. 154-160.1 | 11:02",
       "estado": "amarillo"
     },
     {
