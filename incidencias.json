@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-10T02:40:11.117457+00:00",
-  "fecha_fuente": "Thu, 10 Dec 2026 03:37:02 CET",
+  "actualizado": "2026-12-10T04:21:56.177056+00:00",
+  "fecha_fuente": "Thu, 10 Dec 2026 05:17:02 CET",
   "incidencias": [
     {
       "via": "A-2",
@@ -40,8 +40,8 @@
     },
     {
       "via": "AP-2",
-      "titulo": "BOIRA. Boira molt densa (Meteorologia)",
-      "descripcion": "AP-2 | CASTELLDANS | Sentit Ambdós sentits cap a VELOCITAT MAXIMA 60KM/H I 1 CARRIL TALLAT | Punt km. 155-160.1 | 03:23",
+      "titulo": "BOIRA. Boira (Meteorologia)",
+      "descripcion": "AP-2 | CASTELLDANS | Sentit Ambdós sentits cap a VELOCITAT MAXIMA 100KM/H | Punt km. 155-160.1 | 04:39",
       "estado": "amarillo"
     },
     {
