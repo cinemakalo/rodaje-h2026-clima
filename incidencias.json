@@ -1,11 +1,11 @@
 {
-  "actualizado": "2026-12-16T19:27:30.174525+00:00",
-  "fecha_fuente": "Wed, 16 Dec 2026 20:27:02 CET",
+  "actualizado": "2026-12-16T20:01:32.432884+00:00",
+  "fecha_fuente": "Wed, 16 Dec 2026 20:57:02 CET",
   "incidencias": [
     {
       "via": "A-2",
-      "titulo": "REFORÇAMENT DE FERM. Calçada restringida. Desviaments (Obres)",
-      "descripcion": "A-2 | JORBA | Sentit Oest cap a LLEIDA | Punt km. 545-544.2 | 20:41",
+      "titulo": "ESLLAVISSADA. Calçada restringida (Obres)",
+      "descripcion": "A-2 | ARGENÇOLA | Sentit Oest cap a LLEIDA | Punt km. 536-535 | 20:42",
       "estado": "amarillo"
     },
     {
@@ -22,20 +22,14 @@
     },
     {
       "via": "A-2",
-      "titulo": "ESLLAVISSADA. Calçada restringida (Obres)",
-      "descripcion": "A-2 | ARGENÇOLA | Sentit Oest cap a LLEIDA | Punt km. 536-535 | 20:42",
+      "titulo": "REFORÇAMENT DE FERM. Calçada restringida. Desviaments (Obres)",
+      "descripcion": "A-2 | JORBA | Sentit Oest cap a LLEIDA | Punt km. 545-544.2 | 20:41",
       "estado": "amarillo"
     },
     {
       "via": "A-26",
       "titulo": "SENYALITZACIÓ HORITZONTAL. Calçada restringida (Obres)",
       "descripcion": "A-26 | BESALÚ | Sentit Ambdós sentits cap a Horari diürn i nocturn de 22:00 a 06:00 | Punt km. 63-84 | 08:00",
-      "estado": "amarillo"
-    },
-    {
-      "via": "AP-2",
-      "titulo": "BOIRA. Boira molt densa (Meteorologia)",
-      "descripcion": "AP-2 | CASTELLDANS | Sentit Ambdós sentits cap a VELOCITAT MÀXIMA TRAM 60 KM/H. UN CARRIL TALLAT  | Punt km. 154-160.1 | 20:04",
       "estado": "amarillo"
     },
     {
@@ -51,9 +45,9 @@
       "estado": "amarillo"
     },
     {
-      "via": "AP-7",
-      "titulo": "AVARIA. Circulació intensa (Retenció)",
-      "descripcion": "AP-7 | SALT | Sentit Sud cap a BARCELONA-UN CARRIL TALLAT  | Punt km. 61.7-61 | 14:45",
+      "via": "AP-2",
+      "titulo": "BOIRA. Boira molt densa (Meteorologia)",
+      "descripcion": "AP-2 | CASTELLDANS | Sentit Ambdós sentits cap a VELOCITAT MÀXIMA TRAM 60 KM/H. UN CARRIL TALLAT  | Punt km. 154-160.1 | 20:04",
       "estado": "amarillo"
     },
     {
@@ -76,14 +70,14 @@
     },
     {
       "via": "B-10",
-      "titulo": "TREBALLS DE MANTENIMENT. Calçada restringida (Obres)",
-      "descripcion": "B-10 | SANT ADRIÀ DE BESÒS | Sentit Ambdós sentits | Punt km. 5-1 | 23:00",
+      "titulo": "ACCIDENT. Circulació intensa (Retenció)",
+      "descripcion": "B-10 | SANT ADRIÀ DE BESÒS | Sentit Sud cap a NUS LLOBREGAT-UN CARRIL TALLAT | Punt km. 3-2.5 | 20:41",
       "estado": "amarillo"
     },
     {
       "via": "B-10",
-      "titulo": "CIRCULACIÓ. Circulació amb retencions (Retenció)",
-      "descripcion": "B-10 | SANTA COLOMA DE GRAMENET | Sentit Nord cap a NUS TRINITAT | Punt km. 2-3 | 20:16",
+      "titulo": "TREBALLS DE MANTENIMENT. Calçada restringida (Obres)",
+      "descripcion": "B-10 | SANT ADRIÀ DE BESÒS | Sentit Ambdós sentits | Punt km. 5-1 | 23:00",
       "estado": "amarillo"
     },
     {
@@ -96,12 +90,6 @@
       "via": "B-140",
       "titulo": "TREBALLS DE MANTENIMENT. Calçada restringida (Obres)",
       "descripcion": "B-140 | SABADELL | Sentit Ambdós sentits cap a HORARI: 7 a 15h | Punt km. 0-8.2 | 07:00",
-      "estado": "amarillo"
-    },
-    {
-      "via": "B-20",
-      "titulo": "CIRCULACIÓ. Circulació amb retencions (Retenció)",
-      "descripcion": "B-20 | BARCELONA | Sentit Nord cap a NUS TRINITAT  | Punt km. 13-8.5 | 20:14",
       "estado": "amarillo"
     },
     {
@@ -166,14 +154,14 @@
     },
     {
       "via": "B-40z",
-      "titulo": "REFORÇAMENT DE FERM. Calçada restringida (Obres)",
-      "descripcion": "B-40z | ROCA DEL VALLÈS | Sentit Ambdós sentits cap a HORARI: 7 a 15h | Punt km. 12.2-13 | 21:04",
+      "titulo": "TREBALLS DE MANTENIMENT. Calçada restringida (Obres)",
+      "descripcion": "B-40z | ROCA DEL VALLÈS | Sentit Ambdós sentits cap a HORARI: 7 a 15h | Punt km. 11.8-13.9 | 21:05",
       "estado": "amarillo"
     },
     {
       "via": "B-40z",
-      "titulo": "TREBALLS DE MANTENIMENT. Calçada restringida (Obres)",
-      "descripcion": "B-40z | ROCA DEL VALLÈS | Sentit Ambdós sentits cap a HORARI: 7 a 15h | Punt km. 11.8-13.9 | 21:05",
+      "titulo": "REFORÇAMENT DE FERM. Calçada restringida (Obres)",
+      "descripcion": "B-40z | ROCA DEL VALLÈS | Sentit Ambdós sentits cap a HORARI: 7 a 15h | Punt km. 12.2-13 | 21:04",
       "estado": "amarillo"
     },
     {
@@ -220,14 +208,14 @@
     },
     {
       "via": "BP-5002",
-      "titulo": "REFORÇAMENT DE FERM. Calçada restringida (Obres)",
-      "descripcion": "BP-5002 | VALLROMANES | Sentit Ambdós sentits cap a HORARI: 7 a 15h | Punt km. 6-14.1 | 21:07",
+      "titulo": "NETEJA. Calçada restringida (Obres)",
+      "descripcion": "BP-5002 | ALELLA | Sentit Ambdós sentits cap a HORARI: 7 a 15h | Punt km. 1.5-15.9 | 21:07",
       "estado": "amarillo"
     },
     {
       "via": "BP-5002",
-      "titulo": "NETEJA. Calçada restringida (Obres)",
-      "descripcion": "BP-5002 | ALELLA | Sentit Ambdós sentits cap a HORARI: 7 a 15h | Punt km. 1.5-15.9 | 21:07",
+      "titulo": "REFORÇAMENT DE FERM. Calçada restringida (Obres)",
+      "descripcion": "BP-5002 | VALLROMANES | Sentit Ambdós sentits cap a HORARI: 7 a 15h | Punt km. 6-14.1 | 21:07",
       "estado": "amarillo"
     },
     {
