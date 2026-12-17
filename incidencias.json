@@ -1,7 +1,25 @@
 {
-  "actualizado": "2026-12-17T11:18:48.168383+00:00",
-  "fecha_fuente": "Thu, 17 Dec 2026 12:17:02 CET",
+  "actualizado": "2026-12-17T11:57:36.353572+00:00",
+  "fecha_fuente": "Thu, 17 Dec 2026 12:57:02 CET",
   "incidencias": [
+    {
+      "via": "A-2",
+      "titulo": "REPARACIÓ D'ESTRUCTURES. Calçada restringida (Obres)",
+      "descripcion": "A-2 | JORBA | Sentit Oest cap a LLEIDA | Punt km. 546.5-545 | 20:44",
+      "estado": "amarillo"
+    },
+    {
+      "via": "A-2",
+      "titulo": "ESLLAVISSADA. Calçada restringida (Obres)",
+      "descripcion": "A-2 | ARGENÇOLA | Sentit Oest cap a LLEIDA | Punt km. 536-535 | 20:42",
+      "estado": "amarillo"
+    },
+    {
+      "via": "A-2",
+      "titulo": "OBRES EN GENERAL. Calçada restringida (Obres)",
+      "descripcion": "A-2 | CASTELLOLÍ | Sentit Est cap a BARCELONA | Punt km. 563-569.5 | 09:32",
+      "estado": "amarillo"
+    },
     {
       "via": "A-2",
       "titulo": "REFORÇAMENT DE FERM. Calçada restringida. Desviaments (Obres)",
@@ -18,24 +36,6 @@
       "via": "A-2",
       "titulo": "NETEJA. Calçada restringida (Obres)",
       "descripcion": "A-2 | PRAT DE LLOBREGAT | Sentit Est cap a BARCELONA | Punt km. 610.7-611 | 06:00",
-      "estado": "amarillo"
-    },
-    {
-      "via": "A-2",
-      "titulo": "OBRES EN GENERAL. Calçada restringida (Obres)",
-      "descripcion": "A-2 | CASTELLOLÍ | Sentit Est cap a BARCELONA | Punt km. 563-569.5 | 09:32",
-      "estado": "amarillo"
-    },
-    {
-      "via": "A-2",
-      "titulo": "REPARACIÓ D'ESTRUCTURES. Calçada restringida (Obres)",
-      "descripcion": "A-2 | JORBA | Sentit Oest cap a LLEIDA | Punt km. 546.5-545 | 20:44",
-      "estado": "amarillo"
-    },
-    {
-      "via": "A-2",
-      "titulo": "ESLLAVISSADA. Calçada restringida (Obres)",
-      "descripcion": "A-2 | ARGENÇOLA | Sentit Oest cap a LLEIDA | Punt km. 536-535 | 20:42",
       "estado": "amarillo"
     },
     {
@@ -59,13 +59,19 @@
     {
       "via": "AP-7",
       "titulo": "CIRCULACIÓ. Circulació amb retencions (Retenció)",
-      "descripcion": "AP-7 | BARBERÀ DEL VALLÈS | Sentit Sud cap a TARRAGONA | Punt km. 147-146 | 11:34",
+      "descripcion": "AP-7 | CASTELLBISBAL | Sentit Sud cap a ENLLAÇ AMB B-23 | Punt km. 162.5-161 | 12:03",
       "estado": "amarillo"
     },
     {
       "via": "AP-7",
       "titulo": "CIRCULACIÓ. Circulació amb retencions (Retenció)",
-      "descripcion": "AP-7 | SANTA PERPÈTUA DE MOGODA | Sentit Nord cap a GIRONA | Punt km. 145.5-147 | 11:33",
+      "descripcion": "AP-7 | BARBERÀ DEL VALLÈS | Sentit Sud cap a TARRAGONA | Punt km. 147-145 | 12:45",
+      "estado": "amarillo"
+    },
+    {
+      "via": "AP-7",
+      "titulo": "CIRCULACIÓ. Circulació amb retencions (Retenció)",
+      "descripcion": "AP-7 | SANTA PERPÈTUA DE MOGODA | Sentit Nord cap a GIRONA | Punt km. 145.5-148 | 12:46",
       "estado": "amarillo"
     },
     {
@@ -94,12 +100,6 @@
     },
     {
       "via": "AP-7",
-      "titulo": "CIRCULACIÓ. Circulació amb retencions (Retenció)",
-      "descripcion": "AP-7 | CASTELLBISBAL | Sentit Sud cap a ENLLAÇ AMB B-23 | Punt km. 162.5-161 | 12:03",
-      "estado": "amarillo"
-    },
-    {
-      "via": "AP-7",
       "titulo": "TREBALLS DE JARDINERIA. Calçada restringida (Obres)",
       "descripcion": "AP-7 | JONQUERA | Sentit Ambdós sentits | Punt km. 0-85 | 07:00",
       "estado": "amarillo"
@@ -113,19 +113,19 @@
     {
       "via": "B-10",
       "titulo": "CIRCULACIÓ. Circulació amb retencions (Retenció)",
-      "descripcion": "B-10 | BARCELONA | Sentit Nord cap a BARCELONA | Punt km. 13-14 | 10:33",
-      "estado": "amarillo"
-    },
-    {
-      "via": "B-10",
-      "titulo": "CIRCULACIÓ. Circulació amb retencions (Retenció)",
-      "descripcion": "B-10 | BARCELONA | Sentit Sud cap a NUS LLOBREGAT | Punt km. 10-6 | 12:09",
+      "descripcion": "B-10 | BARCELONA | Sentit Nord cap a BARCELONA | Punt km. 13-16.5 | 12:46",
       "estado": "amarillo"
     },
     {
       "via": "B-10",
       "titulo": "TREBALLS DE MANTENIMENT. Calçada restringida (Obres)",
       "descripcion": "B-10 | SANT ADRIÀ DE BESÒS | Sentit Ambdós sentits | Punt km. 5-1 | 23:00",
+      "estado": "amarillo"
+    },
+    {
+      "via": "B-10",
+      "titulo": "CIRCULACIÓ. Circulació amb retencions (Retenció)",
+      "descripcion": "B-10 | BARCELONA | Sentit Sud cap a NUS LLOBREGAT | Punt km. 10-5.5 | 12:47",
       "estado": "amarillo"
     },
     {
@@ -136,20 +136,20 @@
     },
     {
       "via": "B-140",
-      "titulo": "TREBALLS DE MANTENIMENT. Calçada restringida (Obres)",
-      "descripcion": "B-140 | SABADELL | Sentit Ambdós sentits cap a HORARI: 7 a 15h | Punt km. 0-8.2 | 07:00",
-      "estado": "amarillo"
-    },
-    {
-      "via": "B-140",
       "titulo": "CANALITZACIÓ DE FIBRA. Calçada restringida (Obres)",
       "descripcion": "B-140 | BARBERÀ DEL VALLÈS | Sentit Nord | Punt km. 2-0.2 | 22:00",
       "estado": "amarillo"
     },
     {
+      "via": "B-140",
+      "titulo": "TREBALLS DE MANTENIMENT. Calçada restringida (Obres)",
+      "descripcion": "B-140 | SABADELL | Sentit Ambdós sentits cap a HORARI: 7 a 15h | Punt km. 0-8.2 | 07:00",
+      "estado": "amarillo"
+    },
+    {
       "via": "B-20",
-      "titulo": "CIRCULACIÓ. Circulació intensa (Retenció)",
-      "descripcion": "B-20 | BARCELONA | Sentit Sud cap a NUS LLOBREGAT | Punt km. 10-12 | 11:10",
+      "titulo": "CIRCULACIÓ. Circulació amb retencions (Retenció)",
+      "descripcion": "B-20 | BARCELONA | Sentit Sud cap a NUS LLOBREGAT | Punt km. 10.5-15 | 12:47",
       "estado": "amarillo"
     },
     {
@@ -166,14 +166,14 @@
     },
     {
       "via": "B-224",
-      "titulo": "ESTABILITZACIÓ DE TALÚS. Calçada restringida (Obres)",
-      "descripcion": "B-224 | PIERA | Sentit Ambdós sentits | Punt km. 7-9 | 11:21",
+      "titulo": "SONDEJOS. Calçada restringida (Obres)",
+      "descripcion": "B-224 | SANT ESTEVE SESROVIRES | Sentit Ambdós sentits | Punt km. 19-20.1 | 11:19",
       "estado": "amarillo"
     },
     {
       "via": "B-224",
-      "titulo": "SONDEJOS. Calçada restringida (Obres)",
-      "descripcion": "B-224 | SANT ESTEVE SESROVIRES | Sentit Ambdós sentits | Punt km. 19-20.1 | 11:19",
+      "titulo": "ESTABILITZACIÓ DE TALÚS. Calçada restringida (Obres)",
+      "descripcion": "B-224 | PIERA | Sentit Ambdós sentits | Punt km. 7-9 | 11:21",
       "estado": "amarillo"
     },
     {
@@ -185,7 +185,7 @@
     {
       "via": "B-23",
       "titulo": "AVARIA. Circulació amb retencions (Retenció)",
-      "descripcion": "B-23 | PAPIOL | Sentit Nord cap a BARCELONA-UN CARRIL TALLAT | Punt km. 14.5-15 | 12:02",
+      "descripcion": "B-23 | PAPIOL | Sentit Nord cap a BARCELONA-UN CARRIL TALLAT | Punt km. 14.5-15 | 12:34",
       "estado": "amarillo"
     },
     {
@@ -198,6 +198,12 @@
       "via": "B-30",
       "titulo": "CIRCULACIÓ. Circulació amb retencions (Retenció)",
       "descripcion": "B-30 | BADIA DEL VALLÈS | Sentit Sud cap a TARRAGONA | Punt km. 10-11.5 | 11:33",
+      "estado": "amarillo"
+    },
+    {
+      "via": "B-30",
+      "titulo": "CIRCULACIÓ. Circulació amb retencions (Retenció)",
+      "descripcion": "B-30 | BARBERÀ DEL VALLÈS | Sentit Nord cap a GIRONA | Punt km. 11.5-9 | 12:32",
       "estado": "amarillo"
     },
     {
@@ -274,14 +280,14 @@
     },
     {
       "via": "BP-5002",
-      "titulo": "REFORÇAMENT DE FERM. Calçada restringida (Obres)",
-      "descripcion": "BP-5002 | VALLROMANES | Sentit Ambdós sentits cap a HORARI: 7 a 15h | Punt km. 6-14.1 | 21:07",
+      "titulo": "NETEJA. Calçada restringida (Obres)",
+      "descripcion": "BP-5002 | ALELLA | Sentit Ambdós sentits cap a HORARI: 7 a 15h | Punt km. 1.5-15.9 | 21:07",
       "estado": "amarillo"
     },
     {
       "via": "BP-5002",
-      "titulo": "NETEJA. Calçada restringida (Obres)",
-      "descripcion": "BP-5002 | ALELLA | Sentit Ambdós sentits cap a HORARI: 7 a 15h | Punt km. 1.5-15.9 | 21:07",
+      "titulo": "REFORÇAMENT DE FERM. Calçada restringida (Obres)",
+      "descripcion": "BP-5002 | VALLROMANES | Sentit Ambdós sentits cap a HORARI: 7 a 15h | Punt km. 6-14.1 | 21:07",
       "estado": "amarillo"
     },
     {
@@ -304,15 +310,15 @@
     },
     {
       "via": "BV-1604",
-      "titulo": "ESTABILITZACIÓ DE TALÚS. Calçada restringida (Obres)",
-      "descripcion": "BV-1604 | LLIÇÀ DE VALL | Sentit Ambdós sentits | Punt km. 2.5-2.7 | 21:38",
-      "estado": "amarillo"
-    },
-    {
-      "via": "BV-1604",
       "titulo": "MANTENIMENT DE PONTS. Calçada tallada (Obres)",
       "descripcion": "BV-1604 | PARETS DEL VALLÈS | Sentit Ambdós sentits | Punt km. 0.1-0.3 | 08:00",
       "estado": "rojo"
+    },
+    {
+      "via": "BV-1604",
+      "titulo": "ESTABILITZACIÓ DE TALÚS. Calçada restringida (Obres)",
+      "descripcion": "BV-1604 | LLIÇÀ DE VALL | Sentit Ambdós sentits | Punt km. 2.5-2.7 | 21:38",
+      "estado": "amarillo"
     },
     {
       "via": "BV-2122",
@@ -328,14 +334,14 @@
     },
     {
       "via": "BV-2241",
-      "titulo": "MILLORA DE TRAÇAT. Calçada restringida (Obres)",
-      "descripcion": "BV-2241 | SANT SADURNÍ D'ANOIA | Sentit Ambdós sentits | Punt km. 0-9 | 15:51",
+      "titulo": "REASFALTAT. Calçada restringida (Obres)",
+      "descripcion": "BV-2241 | SANT SADURNÍ D'ANOIA | Sentit Ambdós sentits | Punt km. 0-9 | 07:00",
       "estado": "amarillo"
     },
     {
       "via": "BV-2241",
-      "titulo": "REASFALTAT. Calçada restringida (Obres)",
-      "descripcion": "BV-2241 | SANT SADURNÍ D'ANOIA | Sentit Ambdós sentits | Punt km. 0-9 | 07:00",
+      "titulo": "MILLORA DE TRAÇAT. Calçada restringida (Obres)",
+      "descripcion": "BV-2241 | SANT SADURNÍ D'ANOIA | Sentit Ambdós sentits | Punt km. 0-9 | 15:51",
       "estado": "amarillo"
     },
     {
@@ -358,14 +364,14 @@
     },
     {
       "via": "BV-5105",
-      "titulo": "MILLORA DE LA ROTONDA. Calçada restringida (Obres)",
-      "descripcion": "BV-5105 | ROCA DEL VALLÈS | Sentit Ambdós sentits | Punt km. 0.7-1.7 | 08:30",
+      "titulo": "TREBALLS DE MANTENIMENT. Calçada restringida (Obres)",
+      "descripcion": "BV-5105 | ROCA DEL VALLÈS | Sentit Ambdós sentits cap a HORARI: 7 a 15h  | Punt km. 0.1-5.3 | 21:07",
       "estado": "amarillo"
     },
     {
       "via": "BV-5105",
-      "titulo": "TREBALLS DE MANTENIMENT. Calçada restringida (Obres)",
-      "descripcion": "BV-5105 | ROCA DEL VALLÈS | Sentit Ambdós sentits cap a HORARI: 7 a 15h  | Punt km. 0.1-5.3 | 21:07",
+      "titulo": "MILLORA DE LA ROTONDA. Calçada restringida (Obres)",
+      "descripcion": "BV-5105 | ROCA DEL VALLÈS | Sentit Ambdós sentits | Punt km. 0.7-1.7 | 08:30",
       "estado": "amarillo"
     },
     {
@@ -394,6 +400,12 @@
     },
     {
       "via": "C-13",
+      "titulo": "OBRES EN GENERAL. Calçada tallada (Obres)",
+      "descripcion": "C-13 | LLAVORSÍ | Sentit Ambdós sentits cap a HORARI: 23 a 5h | Punt km. 142.1-142.2 | 10:59",
+      "estado": "rojo"
+    },
+    {
+      "via": "C-13",
       "titulo": "ESTABILITZACIÓ DE TALÚS. Calçada restringida (Obres)",
       "descripcion": "C-13 | TALARN | Sentit Ambdós sentits cap a HORARI: 7 a 16h | Punt km. 91.3-91.4 | 16:27",
       "estado": "amarillo"
@@ -403,12 +415,6 @@
       "titulo": "MANTENIMENT DE TÚNEL. Calçada restringida (Obres)",
       "descripcion": "C-13 | SALÀS DE PALLARS | Sentit Nord | Punt km. 92.5-92.8 | 08:00",
       "estado": "amarillo"
-    },
-    {
-      "via": "C-13",
-      "titulo": "OBRES EN GENERAL. Calçada tallada (Obres)",
-      "descripcion": "C-13 | LLAVORSÍ | Sentit Ambdós sentits cap a HORARI: 23 a 5h | Punt km. 142.1-142.2 | 10:59",
-      "estado": "rojo"
     },
     {
       "via": "C-1311",
@@ -454,14 +460,14 @@
     },
     {
       "via": "C-15",
-      "titulo": "TREBALLS DE JARDINERIA. Calçada restringida (Obres)",
-      "descripcion": "C-15 | VILAFRANCA DEL PENEDÈS | Sentit Ambdós sentits cap a HORARI: 8 a 18h | Punt km. 15-24 | 08:00",
+      "titulo": "SENYALITZACIÓ VERTICAL. Calçada restringida (Obres)",
+      "descripcion": "C-15 | MEDIONA | Sentit Nord cap a MANRESA | Punt km. 31-33 | 08:00",
       "estado": "amarillo"
     },
     {
       "via": "C-15",
-      "titulo": "SENYALITZACIÓ VERTICAL. Calçada restringida (Obres)",
-      "descripcion": "C-15 | MEDIONA | Sentit Nord cap a MANRESA | Punt km. 31-33 | 08:00",
+      "titulo": "TREBALLS DE JARDINERIA. Calçada restringida (Obres)",
+      "descripcion": "C-15 | VILAFRANCA DEL PENEDÈS | Sentit Ambdós sentits cap a HORARI: 8 a 18h | Punt km. 15-24 | 08:00",
       "estado": "amarillo"
     },
     {
@@ -478,20 +484,62 @@
     },
     {
       "via": "C-16",
-      "titulo": "MILLORA DE SENYALITZACIÓ. Calçada restringida (Obres)",
-      "descripcion": "C-16 | BAGÀ | Sentit Ambdós sentits | Punt km. 117-134 | 08:30",
+      "titulo": "MANTENIMENT DE TÚNEL. Calçada restringida (Obres)",
+      "descripcion": "C-16 | PUIG-REIG | Sentit Nord cap a BERGA-HORARI: 8:30 a 13h | Punt km. 83.5-85.5 | 20:00",
       "estado": "amarillo"
     },
     {
       "via": "C-16",
-      "titulo": "MANTENIMENT DE TÚNEL. Calçada restringida (Obres)",
-      "descripcion": "C-16 | PUIG-REIG | Sentit Nord cap a BERGA-HORARI: 8:30 a 13h | Punt km. 83.5-85.5 | 20:00",
+      "titulo": "MILLORA DE SENYALITZACIÓ. Calçada restringida (Obres)",
+      "descripcion": "C-16 | BAGÀ | Sentit Ambdós sentits | Punt km. 117-134 | 08:30",
       "estado": "amarillo"
     },
     {
       "via": "C-162",
       "titulo": "TREBALLS DE JARDINERIA. Calçada restringida (Obres)",
       "descripcion": "C-162 | DAS | Sentit Ambdós sentits | Punt km. 4-5 | 08:30",
+      "estado": "amarillo"
+    },
+    {
+      "via": "C-17",
+      "titulo": "MILLORA DE TRAÇAT. Calçada restringida (Obres)",
+      "descripcion": "C-17 | PARETS DEL VALLÈS | Sentit Nord cap a VIC-HORARI NOCTURN | Punt km. 15.5-15.9 | 02:36",
+      "estado": "amarillo"
+    },
+    {
+      "via": "C-17",
+      "titulo": "TREBALLS DE MANTENIMENT. Calçada restringida (Obres)",
+      "descripcion": "C-17 | BARCELONA | Sentit Ambdós sentits cap a HORARI: 7 a 15h  i  22 a 6h | Punt km. 0-32.6 | 21:15",
+      "estado": "amarillo"
+    },
+    {
+      "via": "C-17",
+      "titulo": "REFORÇAMENT DE FERM. Calçada restringida (Obres)",
+      "descripcion": "C-17 | GARRIGA | Sentit Sud cap a BARCELONA-HORARI: 7 a 15h | Punt km. 31.7-32 | 21:11",
+      "estado": "amarillo"
+    },
+    {
+      "via": "C-17",
+      "titulo": "CANALITZACIÓ DE FIBRA. Calçada restringida (Obres)",
+      "descripcion": "C-17 | MOLLET DEL VALLÈS | Sentit Ambdós sentits | Punt km. 13-13.5 | 07:21",
+      "estado": "amarillo"
+    },
+    {
+      "via": "C-17",
+      "titulo": "REFORÇAMENT DE FERM. Calçada restringida (Obres)",
+      "descripcion": "C-17 | CANOVELLES | Sentit Nord cap a HORARI: 22 a 6h | Punt km. 21.5-25.5 | 21:10",
+      "estado": "amarillo"
+    },
+    {
+      "via": "C-17",
+      "titulo": "SONDEJOS. Calçada restringida (Obres)",
+      "descripcion": "C-17 | FIGARÓ-MONTMANY | Sentit Ambdós sentits | Punt km. 33.7-42.2 | 07:17",
+      "estado": "amarillo"
+    },
+    {
+      "via": "C-17",
+      "titulo": "NETEJA. Calçada restringida (Obres)",
+      "descripcion": "C-17 | AMETLLA DEL VALLÈS | Sentit Sud cap a BARCELONA | Punt km. 26.7-25.5 | 08:36",
       "estado": "amarillo"
     },
     {
@@ -513,93 +561,9 @@
       "estado": "amarillo"
     },
     {
-      "via": "C-17",
-      "titulo": "TREBALLS DE MANTENIMENT. Calçada restringida (Obres)",
-      "descripcion": "C-17 | BARCELONA | Sentit Ambdós sentits cap a HORARI: 7 a 15h  i  22 a 6h | Punt km. 0-32.6 | 21:15",
-      "estado": "amarillo"
-    },
-    {
-      "via": "C-17",
-      "titulo": "CANALITZACIÓ DE FIBRA. Calçada restringida (Obres)",
-      "descripcion": "C-17 | MOLLET DEL VALLÈS | Sentit Ambdós sentits | Punt km. 13-13.5 | 07:21",
-      "estado": "amarillo"
-    },
-    {
-      "via": "C-17",
-      "titulo": "NETEJA. Calçada restringida (Obres)",
-      "descripcion": "C-17 | AMETLLA DEL VALLÈS | Sentit Sud cap a BARCELONA | Punt km. 26.7-25.5 | 08:36",
-      "estado": "amarillo"
-    },
-    {
-      "via": "C-17",
-      "titulo": "REFORÇAMENT DE FERM. Calçada restringida (Obres)",
-      "descripcion": "C-17 | CANOVELLES | Sentit Nord cap a HORARI: 22 a 6h | Punt km. 21.5-25.5 | 21:10",
-      "estado": "amarillo"
-    },
-    {
-      "via": "C-17",
-      "titulo": "SONDEJOS. Calçada restringida (Obres)",
-      "descripcion": "C-17 | FIGARÓ-MONTMANY | Sentit Ambdós sentits | Punt km. 33.7-42.2 | 07:17",
-      "estado": "amarillo"
-    },
-    {
-      "via": "C-17",
-      "titulo": "REFORÇAMENT DE FERM. Calçada restringida (Obres)",
-      "descripcion": "C-17 | GARRIGA | Sentit Sud cap a BARCELONA-HORARI: 7 a 15h | Punt km. 31.7-32 | 21:11",
-      "estado": "amarillo"
-    },
-    {
-      "via": "C-17",
-      "titulo": "MILLORA DE TRAÇAT. Calçada restringida (Obres)",
-      "descripcion": "C-17 | PARETS DEL VALLÈS | Sentit Nord cap a VIC-HORARI NOCTURN | Punt km. 15.5-15.9 | 02:36",
-      "estado": "amarillo"
-    },
-    {
       "via": "C-233",
       "titulo": "REFORÇAMENT DE FERM. Calçada restringida (Obres)",
       "descripcion": "C-233 | GRANADELLA | Sentit Ambdós sentits | Punt km. 22-35 | 08:00",
-      "estado": "amarillo"
-    },
-    {
-      "via": "C-25",
-      "titulo": "TREBALLS D'ENLLUMENAT. Calçada restringida (Obres)",
-      "descripcion": "C-25 | SANT JULIÀ DE VILATORTA | Sentit Ambdós sentits cap a TÚNEL ROMEGATS | Punt km. 192-192.5 | 20:39",
-      "estado": "amarillo"
-    },
-    {
-      "via": "C-25",
-      "titulo": "TREBALLS DE MANTENIMENT. Calçada restringida (Obres)",
-      "descripcion": "C-25 | MANRESA | Sentit Est cap a GIRONA | Punt km. 130-131 | 20:39",
-      "estado": "amarillo"
-    },
-    {
-      "via": "C-25",
-      "titulo": "SENYALITZACIÓ HORITZONTAL. Calçada restringida (Obres)",
-      "descripcion": "C-25 | RIUDELLOTS DE LA SELVA | Sentit Ambdós sentits | Punt km. 237.5-244.4 | 21:00",
-      "estado": "amarillo"
-    },
-    {
-      "via": "C-25",
-      "titulo": "TREBALLS DE MANTENIMENT. Calçada restringida (Obres)",
-      "descripcion": "C-25 | SANT JULIÀ DE VILATORTA | Sentit Oest cap a LLEIDA | Punt km. 190-189 | 18:31",
-      "estado": "amarillo"
-    },
-    {
-      "via": "C-25",
-      "titulo": "TREBALLS DE MANTENIMENT. Calçada restringida (Obres)",
-      "descripcion": "C-25 | ARBÚCIES | Sentit Oest cap a GIRONA | Punt km. 211-210 | 07:57",
-      "estado": "amarillo"
-    },
-    {
-      "via": "C-25",
-      "titulo": "AVARIA. Circulació intensa (Retenció)",
-      "descripcion": "C-25 | CALONGE DE SEGARRA | Sentit Est cap a GIRONA-UN CARRIL TALLAT | Punt km. 103-102.5 | 06:14",
-      "estado": "amarillo"
-    },
-    {
-      "via": "C-25",
-      "titulo": "REPARACIÓ DE JUNTES DE DILATACIÓ. Calçada restringida (Obres)",
-      "descripcion": "C-25 | SANTA COLOMA DE FARNERS | Sentit Est cap a GIRONA | Punt km. 223.3-224.4 | 07:30",
       "estado": "amarillo"
     },
     {
@@ -610,8 +574,26 @@
     },
     {
       "via": "C-25",
+      "titulo": "TREBALLS DE MANTENIMENT. Calçada restringida (Obres)",
+      "descripcion": "C-25 | SANT JULIÀ DE VILATORTA | Sentit Oest cap a LLEIDA | Punt km. 190-189 | 18:31",
+      "estado": "amarillo"
+    },
+    {
+      "via": "C-25",
+      "titulo": "SENYALITZACIÓ HORITZONTAL. Calçada restringida (Obres)",
+      "descripcion": "C-25 | RIUDELLOTS DE LA SELVA | Sentit Ambdós sentits | Punt km. 237.5-244.4 | 21:00",
+      "estado": "amarillo"
+    },
+    {
+      "via": "C-25",
+      "titulo": "AVARIA. Circulació intensa (Retenció)",
+      "descripcion": "C-25 | CALONGE DE SEGARRA | Sentit Est cap a GIRONA-UN CARRIL TALLAT | Punt km. 103-102.5 | 06:14",
+      "estado": "amarillo"
+    },
+    {
+      "via": "C-25",
       "titulo": "MANTENIMENT DE TÚNEL. Calçada restringida (Obres)",
-      "descripcion": "C-25 | ESPINELVES | Sentit Est cap a GIRONA-TÚNEL COLL DE REVELL | Punt km. 202-202.5 | 07:30",
+      "descripcion": "C-25 | ESPINELVES | Sentit Est cap a GIRONA | Punt km. 200-202 | 07:30",
       "estado": "amarillo"
     },
     {
@@ -622,8 +604,32 @@
     },
     {
       "via": "C-25",
+      "titulo": "TREBALLS DE MANTENIMENT. Calçada restringida (Obres)",
+      "descripcion": "C-25 | MANRESA | Sentit Est cap a GIRONA | Punt km. 130-131 | 20:39",
+      "estado": "amarillo"
+    },
+    {
+      "via": "C-25",
+      "titulo": "TREBALLS D'ENLLUMENAT. Calçada restringida (Obres)",
+      "descripcion": "C-25 | SANT JULIÀ DE VILATORTA | Sentit Ambdós sentits cap a TÚNEL ROMEGATS | Punt km. 192-192.5 | 20:39",
+      "estado": "amarillo"
+    },
+    {
+      "via": "C-25",
+      "titulo": "REPARACIÓ DE JUNTES DE DILATACIÓ. Calçada restringida (Obres)",
+      "descripcion": "C-25 | SANTA COLOMA DE FARNERS | Sentit Est cap a GIRONA | Punt km. 223.3-224.4 | 07:30",
+      "estado": "amarillo"
+    },
+    {
+      "via": "C-25",
+      "titulo": "TREBALLS DE MANTENIMENT. Calçada restringida (Obres)",
+      "descripcion": "C-25 | ARBÚCIES | Sentit Oest cap a GIRONA | Punt km. 211-210 | 07:57",
+      "estado": "amarillo"
+    },
+    {
+      "via": "C-25",
       "titulo": "MANTENIMENT DE TÚNEL. Calçada restringida (Obres)",
-      "descripcion": "C-25 | ESPINELVES | Sentit Est cap a GIRONA | Punt km. 200-202 | 07:30",
+      "descripcion": "C-25 | ESPINELVES | Sentit Est cap a GIRONA-TÚNEL COLL DE REVELL | Punt km. 202-202.5 | 07:30",
       "estado": "amarillo"
     },
     {
@@ -670,8 +676,8 @@
     },
     {
       "via": "C-31",
-      "titulo": "TREBALLS DE MANTENIMENT. Calçada restringida (Obres)",
-      "descripcion": "C-31 | BADALONA | Sentit Sud cap a C-31 LE | Punt km. 210.9-212.3 | 22:00",
+      "titulo": "MILLORA DE LA ROTONDA. Calçada restringida (Obres)",
+      "descripcion": "C-31 | CUNIT | Sentit Ambdós sentits | Punt km. 144.5-145 | 00:00",
       "estado": "amarillo"
     },
     {
@@ -682,14 +688,14 @@
     },
     {
       "via": "C-31",
-      "titulo": "NETEJA. Calçada restringida (Obres)",
-      "descripcion": "C-31 | BARCELONA | Sentit Sud cap a HORARIS:  7 a 15h  i  22 a 6h | Punt km. 208-215.8 | 21:16",
+      "titulo": "TREBALLS DE MANTENIMENT. Calçada restringida (Obres)",
+      "descripcion": "C-31 | BADALONA | Sentit Sud cap a C-31 LE | Punt km. 210.9-212.3 | 22:00",
       "estado": "amarillo"
     },
     {
       "via": "C-31",
-      "titulo": "MILLORA DE LA ROTONDA. Calçada restringida (Obres)",
-      "descripcion": "C-31 | CUNIT | Sentit Ambdós sentits | Punt km. 144.5-145 | 00:00",
+      "titulo": "NETEJA. Calçada restringida (Obres)",
+      "descripcion": "C-31 | BARCELONA | Sentit Sud cap a HORARIS:  7 a 15h  i  22 a 6h | Punt km. 208-215.8 | 21:16",
       "estado": "amarillo"
     },
     {
@@ -712,14 +718,14 @@
     },
     {
       "via": "C-35",
-      "titulo": "TREBALLS DE JARDINERIA. Calçada restringida (Obres)",
-      "descripcion": "C-35 | GRANOLLERS | Sentit Ambdós sentits cap a HORARI: 7 a 15h | Punt km. 40-53.1 | 22:00",
+      "titulo": "MILLORA DE TRAÇAT. Calçada restringida (Obres)",
+      "descripcion": "C-35 | SANT CELONI | Sentit Ambdós sentits | Punt km. 55.4-57 | 11:00",
       "estado": "amarillo"
     },
     {
       "via": "C-35",
-      "titulo": "OBRES EN GENERAL. Calçada restringida (Obres)",
-      "descripcion": "C-35 | SANT CELONI | Sentit Ambdós sentits | Punt km. 55.4-57.6 | 08:00",
+      "titulo": "TREBALLS DE JARDINERIA. Calçada restringida (Obres)",
+      "descripcion": "C-35 | GRANOLLERS | Sentit Ambdós sentits cap a HORARI: 7 a 15h | Punt km. 40-53.1 | 22:00",
       "estado": "amarillo"
     },
     {
@@ -730,8 +736,14 @@
     },
     {
       "via": "C-35",
-      "titulo": "MILLORA DE TRAÇAT. Calçada restringida (Obres)",
-      "descripcion": "C-35 | SANT CELONI | Sentit Ambdós sentits | Punt km. 55.4-57 | 11:00",
+      "titulo": "OBRES EN GENERAL. Calçada restringida (Obres)",
+      "descripcion": "C-35 | SANT CELONI | Sentit Ambdós sentits | Punt km. 55.4-57.6 | 08:00",
+      "estado": "amarillo"
+    },
+    {
+      "via": "C-352",
+      "titulo": "NETEJA. Calçada restringida (Obres)",
+      "descripcion": "C-352 | GRANOLLERS | Sentit Ambdós sentits cap a HORARI: 7 a 15h  i  22 a 6h | Punt km. 17.3-24.3 | 16:33",
       "estado": "amarillo"
     },
     {
@@ -744,12 +756,6 @@
       "via": "C-352",
       "titulo": "NETEJA. Calçada restringida (Obres)",
       "descripcion": "C-352 | FRANQUESES DEL VALLÈS | Sentit Ambdós sentits | Punt km. 24.7-26.8 | 22:00",
-      "estado": "amarillo"
-    },
-    {
-      "via": "C-352",
-      "titulo": "NETEJA. Calçada restringida (Obres)",
-      "descripcion": "C-352 | GRANOLLERS | Sentit Ambdós sentits cap a HORARI: 7 a 15h  i  22 a 6h | Punt km. 17.3-24.3 | 16:33",
       "estado": "amarillo"
     },
     {
@@ -778,6 +784,18 @@
     },
     {
       "via": "C-55",
+      "titulo": "MILLORA DE TRAÇAT. Calçada restringida (Obres)",
+      "descripcion": "C-55 | SANT JOAN DE VILATORRADA | Sentit Ambdós sentits | Punt km. 37-40 | 14:00",
+      "estado": "amarillo"
+    },
+    {
+      "via": "C-55",
+      "titulo": "OBRES EN GENERAL. Calçada restringida (Obres)",
+      "descripcion": "C-55 | ESPARREGUERA | Sentit Nord | Punt km. 8-9 | 08:00",
+      "estado": "amarillo"
+    },
+    {
+      "via": "C-55",
       "titulo": "AMPLIACIÓ AL TERCER CARRIL. Calçada restringida (Obres)",
       "descripcion": "C-55 | SANT VICENÇ DE CASTELLET | Sentit Ambdós sentits cap a HORARI NOCTURN | Punt km. 20.8-22.1 | 15:15",
       "estado": "amarillo"
@@ -785,19 +803,7 @@
     {
       "via": "C-55",
       "titulo": "MILLORA DE TRAÇAT. Calçada restringida (Obres)",
-      "descripcion": "C-55 | SANT JOAN DE VILATORRADA | Sentit Ambdós sentits | Punt km. 37-40 | 14:00",
-      "estado": "amarillo"
-    },
-    {
-      "via": "C-55",
-      "titulo": "MILLORA DE TRAÇAT. Calçada restringida (Obres)",
       "descripcion": "C-55 | SANT VICENÇ DE CASTELLET | Sentit Ambdós sentits | Punt km. 19.8-20.2 | 10:53",
-      "estado": "amarillo"
-    },
-    {
-      "via": "C-55",
-      "titulo": "OBRES EN GENERAL. Calçada restringida (Obres)",
-      "descripcion": "C-55 | ESPARREGUERA | Sentit Nord | Punt km. 8-9 | 08:00",
       "estado": "amarillo"
     },
     {
@@ -814,14 +820,14 @@
     },
     {
       "via": "C-59",
-      "titulo": "MILLORA DE TRAÇAT. Calçada restringida (Obres)",
-      "descripcion": "C-59 | SANT FELIU DE CODINES | Sentit Ambdós sentits | Punt km. 20-25 | 15:53",
+      "titulo": "CARRIL BICI. Calçada restringida (Obres)",
+      "descripcion": "C-59 | PALAU-SOLITÀ I PLEGAMANS | Sentit Ambdós sentits | Punt km. 10-13 | 08:50",
       "estado": "amarillo"
     },
     {
       "via": "C-59",
-      "titulo": "CARRIL BICI. Calçada restringida (Obres)",
-      "descripcion": "C-59 | PALAU-SOLITÀ I PLEGAMANS | Sentit Ambdós sentits | Punt km. 10-13 | 08:50",
+      "titulo": "MILLORA DE TRAÇAT. Calçada restringida (Obres)",
+      "descripcion": "C-59 | SANT FELIU DE CODINES | Sentit Ambdós sentits | Punt km. 20-25 | 15:53",
       "estado": "amarillo"
     },
     {
@@ -851,12 +857,6 @@
     {
       "via": "C-60",
       "titulo": "TREBALLS DE JARDINERIA. Calçada restringida (Obres)",
-      "descripcion": "C-60 | ROCA DEL VALLÈS | Sentit Ambdós sentits | Punt km. 8.5-9.7 | 16:32",
-      "estado": "amarillo"
-    },
-    {
-      "via": "C-60",
-      "titulo": "TREBALLS DE JARDINERIA. Calçada restringida (Obres)",
       "descripcion": "C-60 | ROCA DEL VALLÈS | Sentit Ambdós sentits cap a HORARI: 7 a 15h  i  22 a 6h | Punt km. 8.5-9.7 | 16:17",
       "estado": "amarillo"
     },
@@ -867,15 +867,15 @@
       "estado": "amarillo"
     },
     {
-      "via": "C-61",
-      "titulo": "OBRES EN GENERAL. Calçada restringida (Obres)",
-      "descripcion": "C-61 | ARENYS DE MAR | Sentit Sud | Punt km. 1-2 | 08:00",
+      "via": "C-60",
+      "titulo": "TREBALLS DE JARDINERIA. Calçada restringida (Obres)",
+      "descripcion": "C-60 | ROCA DEL VALLÈS | Sentit Ambdós sentits | Punt km. 8.5-9.7 | 16:32",
       "estado": "amarillo"
     },
     {
-      "via": "C-62",
-      "titulo": "MILLORA DE TRAÇAT. Calçada restringida (Obres)",
-      "descripcion": "C-62 | SAGÀS | Sentit Ambdós sentits | Punt km. 25-27 | 16:44",
+      "via": "C-61",
+      "titulo": "OBRES EN GENERAL. Calçada restringida (Obres)",
+      "descripcion": "C-61 | ARENYS DE MAR | Sentit Sud | Punt km. 1-2 | 08:00",
       "estado": "amarillo"
     },
     {
@@ -888,6 +888,12 @@
       "via": "C-62",
       "titulo": "ESTABILITZACIÓ DE TALÚS. Calçada restringida (Obres)",
       "descripcion": "C-62 | SANTA MARIA DE MERLÈS | Sentit Ambdós sentits | Punt km. 23-26.1 | 10:48",
+      "estado": "amarillo"
+    },
+    {
+      "via": "C-62",
+      "titulo": "MILLORA DE TRAÇAT. Calçada restringida (Obres)",
+      "descripcion": "C-62 | SAGÀS | Sentit Ambdós sentits | Punt km. 25-27 | 16:44",
       "estado": "amarillo"
     },
     {
@@ -941,13 +947,13 @@
     {
       "via": "GI-622",
       "titulo": "ENCREUAMENT SUBTERRANI. Calçada restringida (Obres)",
-      "descripcion": "GI-622 | VILAÜR | Sentit Ambdós sentits | Punt km. 4-4.5 | 08:00",
+      "descripcion": "GI-622 | SANT MORI | Sentit Ambdós sentits | Punt km. 7.7-7.9 | 08:00",
       "estado": "amarillo"
     },
     {
       "via": "GI-622",
       "titulo": "ENCREUAMENT SUBTERRANI. Calçada restringida (Obres)",
-      "descripcion": "GI-622 | SANT MORI | Sentit Ambdós sentits | Punt km. 7.7-7.9 | 08:00",
+      "descripcion": "GI-622 | VILAÜR | Sentit Ambdós sentits | Punt km. 4-4.5 | 08:00",
       "estado": "amarillo"
     },
     {
@@ -1133,7 +1139,7 @@
     {
       "via": "N-150",
       "titulo": "MILLORA DE LA ROTONDA. Calçada restringida (Obres)",
-      "descripcion": "N-150 | SABADELL | Sentit Ambdós sentits | Punt km. 14.3-14.4 | 10:00",
+      "descripcion": "N-150 | TERRASSA | Sentit Ambdós sentits | Punt km. 15.2-15.6 | 13:58",
       "estado": "amarillo"
     },
     {
@@ -1145,7 +1151,7 @@
     {
       "via": "N-150",
       "titulo": "MILLORA DE LA ROTONDA. Calçada restringida (Obres)",
-      "descripcion": "N-150 | TERRASSA | Sentit Ambdós sentits | Punt km. 15.2-15.6 | 13:58",
+      "descripcion": "N-150 | SABADELL | Sentit Ambdós sentits | Punt km. 14.3-14.4 | 10:00",
       "estado": "amarillo"
     },
     {
@@ -1162,8 +1168,8 @@
     },
     {
       "via": "N-152z",
-      "titulo": "SONDEJOS. Calçada restringida (Obres)",
-      "descripcion": "N-152z | AIGUAFREDA | Sentit Ambdós sentits | Punt km. 48.3-50.4 | 07:18",
+      "titulo": "NETEJA. Calçada restringida (Obres)",
+      "descripcion": "N-152z | AIGUAFREDA | Sentit Ambdós sentits cap a HORARI: 7 a 15h | Punt km. 48-50.7 | 09:00",
       "estado": "amarillo"
     },
     {
@@ -1180,26 +1186,20 @@
     },
     {
       "via": "N-152z",
-      "titulo": "MILLORA DE TRAÇAT. Calçada restringida (Obres)",
-      "descripcion": "N-152z | GURB | Sentit Ambdós sentits | Punt km. 71.2-71.6 | 16:40",
+      "titulo": "SONDEJOS. Calçada restringida (Obres)",
+      "descripcion": "N-152z | AIGUAFREDA | Sentit Ambdós sentits | Punt km. 48.3-50.4 | 07:18",
       "estado": "amarillo"
     },
     {
       "via": "N-152z",
-      "titulo": "NETEJA. Calçada restringida (Obres)",
-      "descripcion": "N-152z | AIGUAFREDA | Sentit Ambdós sentits cap a HORARI: 7 a 15h | Punt km. 48-50.7 | 09:00",
+      "titulo": "MILLORA DE TRAÇAT. Calçada restringida (Obres)",
+      "descripcion": "N-152z | GURB | Sentit Ambdós sentits | Punt km. 71.2-71.6 | 16:40",
       "estado": "amarillo"
     },
     {
       "via": "N-154",
       "titulo": "SENYALITZACIÓ HORITZONTAL. Calçada restringida (Obres)",
       "descripcion": "N-154 | PUIGCERDÀ | Sentit Est cap a LLÍVIA-Horari diürn i nocturn  | Punt km. 0-8 | 09:15",
-      "estado": "amarillo"
-    },
-    {
-      "via": "N-240",
-      "titulo": "BOIRA. Boira molt densa (Meteorologia)",
-      "descripcion": "N-240 | MONTBLANC | Sentit Ambdós sentits | Punt km. 35-49.2 | 01:44",
       "estado": "amarillo"
     },
     {
@@ -1210,20 +1210,14 @@
     },
     {
       "via": "N-260",
-      "titulo": "MANTENIMENT DE TÚNEL. Calçada restringida (Obres)",
-      "descripcion": "N-260 | VALL DE BIANYA | Sentit Ambdós sentits | Punt km. 100-102 | 06:00",
-      "estado": "amarillo"
-    },
-    {
-      "via": "N-260",
       "titulo": "ESLLAVISSADA. Calçada restringida (Obres)",
       "descripcion": "N-260 | SANT JOAN DE LES ABADESSES | Sentit Ambdós sentits | Punt km. 111-111.5 | 07:21",
       "estado": "amarillo"
     },
     {
-      "via": "N-340",
-      "titulo": "OBRES EN GENERAL. Calçada restringida (Obres)",
-      "descripcion": "N-340 | VENDRELL | Sentit Ambdós sentits | Punt km. 1186-1188 | 08:00",
+      "via": "N-260",
+      "titulo": "MANTENIMENT DE TÚNEL. Calçada restringida (Obres)",
+      "descripcion": "N-260 | VALL DE BIANYA | Sentit Ambdós sentits | Punt km. 100-102 | 06:00",
       "estado": "amarillo"
     },
     {
@@ -1234,8 +1228,20 @@
     },
     {
       "via": "N-340",
+      "titulo": "OBRES EN GENERAL. Calçada restringida (Obres)",
+      "descripcion": "N-340 | VENDRELL | Sentit Ambdós sentits | Punt km. 1186-1188 | 08:00",
+      "estado": "amarillo"
+    },
+    {
+      "via": "N-340",
       "titulo": "TREBALLS DE MANTENIMENT. Calçada restringida (Obres)",
       "descripcion": "N-340 | ARBOÇ | Sentit Ambdós sentits cap a HORARI DE 8 A 17 HORES | Punt km. 1203-1203.5 | 16:05",
+      "estado": "amarillo"
+    },
+    {
+      "via": "N-II",
+      "titulo": "SENYALITZACIÓ HORITZONTAL. Calçada restringida (Obres)",
+      "descripcion": "N-II | MAÇANET DE LA SELVA | Sentit Ambdós sentits | Punt km. 689-700 | 22:00",
       "estado": "amarillo"
     },
     {
@@ -1269,12 +1275,6 @@
       "estado": "amarillo"
     },
     {
-      "via": "N-II",
-      "titulo": "SENYALITZACIÓ HORITZONTAL. Calçada restringida (Obres)",
-      "descripcion": "N-II | MAÇANET DE LA SELVA | Sentit Ambdós sentits | Punt km. 689-700 | 22:00",
-      "estado": "amarillo"
-    },
-    {
       "via": "N-IIa",
       "titulo": "TREBALLS DE MANTENIMENT. Calçada restringida (Obres)",
       "descripcion": "N-IIa | FIGUERES | Sentit Nord cap a FRANÇA | Punt km. 4-3 | 10:57",
@@ -1294,14 +1294,14 @@
     },
     {
       "via": "T-331",
-      "titulo": "NETEJA. Calçada restringida (Obres)",
-      "descripcion": "T-331 | ULLDECONA | Sentit Ambdós sentits | Punt km. 1.6-16 | 07:30",
+      "titulo": "TREBALLS DE MANTENIMENT. Calçada restringida (Obres)",
+      "descripcion": "T-331 | ULLDECONA | Sentit Ambdós sentits cap a horari de 07:30 a 18 hrs | Punt km. 0.1-21.3 | 12:02",
       "estado": "amarillo"
     },
     {
       "via": "T-331",
-      "titulo": "TREBALLS DE MANTENIMENT. Calçada restringida (Obres)",
-      "descripcion": "T-331 | ULLDECONA | Sentit Ambdós sentits cap a horari de 07:30 a 18 hrs | Punt km. 0.1-21.3 | 12:02",
+      "titulo": "NETEJA. Calçada restringida (Obres)",
+      "descripcion": "T-331 | ULLDECONA | Sentit Ambdós sentits | Punt km. 1.6-16 | 07:30",
       "estado": "amarillo"
     },
     {
