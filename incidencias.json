@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-19T15:59:17.311484+00:00",
-  "fecha_fuente": "Sat, 19 Dec 2026 16:57:02 CET",
+  "actualizado": "2026-12-19T16:30:36.815324+00:00",
+  "fecha_fuente": "Sat, 19 Dec 2026 17:27:02 CET",
   "incidencias": [
     {
       "via": "A-2",
@@ -22,20 +22,14 @@
     },
     {
       "via": "A-2",
-      "titulo": "OBRES. Circulació amb retencions (Retenció)",
-      "descripcion": "A-2 | SANT FELIU DE LLOBREGAT | Sentit Est cap a BARCELONA-UN CARRIL TALLAT | Punt km. 604.5-603 | 16:45",
+      "titulo": "REPARACIÓ D'ESTRUCTURES. Calçada restringida (Obres)",
+      "descripcion": "A-2 | JORBA | Sentit Oest cap a LLEIDA | Punt km. 546.5-545 | 20:44",
       "estado": "amarillo"
     },
     {
       "via": "A-2",
       "titulo": "SENYALITZACIÓ HORITZONTAL. Calçada restringida (Obres)",
       "descripcion": "A-2 | SILS | Sentit Ambdós sentits | Punt km. 694-735 | 17:45",
-      "estado": "amarillo"
-    },
-    {
-      "via": "A-2",
-      "titulo": "REPARACIÓ D'ESTRUCTURES. Calçada restringida (Obres)",
-      "descripcion": "A-2 | JORBA | Sentit Oest cap a LLEIDA | Punt km. 546.5-545 | 20:44",
       "estado": "amarillo"
     },
     {
@@ -48,6 +42,12 @@
       "via": "AP-2",
       "titulo": "REPARACIÓ DE FERM. Calçada restringida (Obres)",
       "descripcion": "AP-2 | MONTBLANC | Sentit Est cap a BARCELONA | Punt km. 191-192.5 | 12:13",
+      "estado": "amarillo"
+    },
+    {
+      "via": "AP-2",
+      "titulo": "BOIRA. Boira (Meteorologia)",
+      "descripcion": "AP-2 | CASTELLDANS | Sentit Ambdós sentits cap a VELOCITAT MÀXIMA PERMESA: 100 KM/H | Punt km. 154-160 | 17:08",
       "estado": "amarillo"
     },
     {
@@ -64,8 +64,8 @@
     },
     {
       "via": "AP-7",
-      "titulo": "AVARIA. Circulació intensa (Retenció)",
-      "descripcion": "AP-7 | JONQUERA | Sentit Nord cap a FRANÇA-VEHICLES AL VORAL | Punt km. 0-0.3 | 15:53",
+      "titulo": "RETIRADA DE VEHICLE. Circulació intensa (Retenció)",
+      "descripcion": "AP-7 | JONQUERA | Sentit Nord cap a FRANÇA-UN CARRIL TALLAT | Punt km. 0-0.3 | 17:23",
       "estado": "amarillo"
     },
     {
@@ -569,7 +569,7 @@
     {
       "via": "C-58",
       "titulo": "CIRCULACIÓ. Circulació amb retencions (Retenció)",
-      "descripcion": "C-58 | BARCELONA | Sentit Sud cap a NUS TRINITAT | Punt km. 0-3 | 16:51",
+      "descripcion": "C-58 | BARCELONA | Sentit Sud cap a NUS TRINITAT | Punt km. 0-4 | 17:22",
       "estado": "amarillo"
     },
     {
