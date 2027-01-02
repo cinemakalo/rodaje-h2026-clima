@@ -1,7 +1,19 @@
 {
-  "actualizado": "2027-01-01T19:39:36.105478+00:00",
-  "fecha_fuente": "Fri, 01 Jan 2027 20:37:02 CET",
+  "actualizado": "2027-01-02T00:55:36.051955+00:00",
+  "fecha_fuente": "Sat, 02 Jan 2027 01:52:02 CET",
   "incidencias": [
+    {
+      "via": "A-2",
+      "titulo": "REFORÇAMENT DE FERM. Calçada restringida. Desviaments (Obres)",
+      "descripcion": "A-2 | JORBA | Sentit Oest cap a LLEIDA | Punt km. 545-544.2 | 20:41",
+      "estado": "amarillo"
+    },
+    {
+      "via": "A-2",
+      "titulo": "REPARACIÓ D'ESTRUCTURES. Calçada restringida (Obres)",
+      "descripcion": "A-2 | JORBA | Sentit Oest cap a LLEIDA | Punt km. 546.5-545 | 20:44",
+      "estado": "amarillo"
+    },
     {
       "via": "A-2",
       "titulo": "REPARACIÓ DE JUNTES DE DILATACIÓ. Calçada restringida (Obres)",
@@ -19,18 +31,6 @@
       "titulo": "REFORÇAMENT DE FERM. Calçada tallada (Obres)",
       "descripcion": "A-2 | JORBA | Sentit Est cap a BARCELONA | Punt km. 542.3-545 | 08:58",
       "estado": "rojo"
-    },
-    {
-      "via": "A-2",
-      "titulo": "REFORÇAMENT DE FERM. Calçada restringida. Desviaments (Obres)",
-      "descripcion": "A-2 | JORBA | Sentit Oest cap a LLEIDA | Punt km. 545-544.2 | 20:41",
-      "estado": "amarillo"
-    },
-    {
-      "via": "A-2",
-      "titulo": "REPARACIÓ D'ESTRUCTURES. Calçada restringida (Obres)",
-      "descripcion": "A-2 | JORBA | Sentit Oest cap a LLEIDA | Punt km. 546.5-545 | 20:44",
-      "estado": "amarillo"
     },
     {
       "via": "AP-2",
@@ -124,15 +124,15 @@
     },
     {
       "via": "BV-1604",
-      "titulo": "ESTABILITZACIÓ DE TALÚS. Calçada restringida (Obres)",
-      "descripcion": "BV-1604 | LLIÇÀ DE VALL | Sentit Ambdós sentits | Punt km. 2.5-2.7 | 19:56",
-      "estado": "amarillo"
-    },
-    {
-      "via": "BV-1604",
       "titulo": "MANTENIMENT DE PONTS. Calçada tallada (Obres)",
       "descripcion": "BV-1604 | PARETS DEL VALLÈS | Sentit Ambdós sentits | Punt km. 0.1-0.3 | 08:00",
       "estado": "rojo"
+    },
+    {
+      "via": "BV-1604",
+      "titulo": "ESTABILITZACIÓ DE TALÚS. Calçada restringida (Obres)",
+      "descripcion": "BV-1604 | LLIÇÀ DE VALL | Sentit Ambdós sentits | Punt km. 2.5-2.7 | 19:56",
+      "estado": "amarillo"
     },
     {
       "via": "BV-2241",
@@ -179,19 +179,19 @@
     {
       "via": "C-142b",
       "titulo": "NEU. Obligatori cadenes (Meteorologia)",
-      "descripcion": "C-142b | NAUT ARAN | Sentit Ambdós sentits cap a ACCÉS PLA DE BERET | Punt km. 0-9 | 16:12",
-      "estado": "amarillo"
-    },
-    {
-      "via": "C-147",
-      "titulo": "NEU. Obligatori cadenes (Meteorologia)",
-      "descripcion": "C-147 | ESTERRI D'ÀNEU | Sentit Ambdós sentits cap a ALOS D'ISIL | Punt km. 126-138 | 18:17",
+      "descripcion": "C-142b | NAUT ARAN | Sentit Ambdós sentits cap a ACCÉS PLA DE BERET | Punt km. 0-9 | 22:52",
       "estado": "amarillo"
     },
     {
       "via": "C-155",
       "titulo": "MILLORA DE TRAÇAT. Calçada restringida (Obres)",
       "descripcion": "C-155 | POLINYÀ | Sentit Nord | Punt km. 4-5 | 08:27",
+      "estado": "amarillo"
+    },
+    {
+      "via": "C-17",
+      "titulo": "CANALITZACIÓ DE FIBRA. Calçada restringida (Obres)",
+      "descripcion": "C-17 | MOLLET DEL VALLÈS | Sentit Ambdós sentits | Punt km. 13-13.5 | 07:21",
       "estado": "amarillo"
     },
     {
@@ -210,12 +210,6 @@
       "via": "C-17",
       "titulo": "SONDEJOS. Calçada restringida (Obres)",
       "descripcion": "C-17 | FIGARÓ-MONTMANY | Sentit Ambdós sentits | Punt km. 33.7-42.2 | 07:17",
-      "estado": "amarillo"
-    },
-    {
-      "via": "C-17",
-      "titulo": "CANALITZACIÓ DE FIBRA. Calçada restringida (Obres)",
-      "descripcion": "C-17 | MOLLET DEL VALLÈS | Sentit Ambdós sentits | Punt km. 13-13.5 | 07:21",
       "estado": "amarillo"
     },
     {
@@ -250,14 +244,8 @@
     },
     {
       "via": "C-28",
-      "titulo": "NEU. Circulació amb retencions (Retenció)",
-      "descripcion": "C-28 | ALT ÀNEU | Sentit Sud cap a SORT | Punt km. 54-64 | 20:13",
-      "estado": "amarillo"
-    },
-    {
-      "via": "C-28",
       "titulo": "NEU. Obligatori cadenes (Meteorologia)",
-      "descripcion": "C-28 | ESTERRI D'ÀNEU | Sentit Ambdós sentits cap a PORT DE LA BONAIGUA | Punt km. 67-37 | 18:16",
+      "descripcion": "C-28 | ALT ÀNEU | Sentit Ambdós sentits cap a PORT DE LA BONAIGUA | Punt km. 56.7-37 | 22:53",
       "estado": "amarillo"
     },
     {
@@ -292,14 +280,14 @@
     },
     {
       "via": "C-55",
-      "titulo": "AMPLIACIÓ AL TERCER CARRIL. Calçada restringida (Obres)",
-      "descripcion": "C-55 | SANT VICENÇ DE CASTELLET | Sentit Ambdós sentits cap a HORARI NOCTURN | Punt km. 20.8-22.1 | 15:15",
+      "titulo": "MILLORA DE TRAÇAT. Calçada restringida (Obres)",
+      "descripcion": "C-55 | SANT VICENÇ DE CASTELLET | Sentit Ambdós sentits | Punt km. 19.8-20.2 | 10:53",
       "estado": "amarillo"
     },
     {
       "via": "C-55",
-      "titulo": "MILLORA DE TRAÇAT. Calçada restringida (Obres)",
-      "descripcion": "C-55 | SANT VICENÇ DE CASTELLET | Sentit Ambdós sentits | Punt km. 19.8-20.2 | 10:53",
+      "titulo": "AMPLIACIÓ AL TERCER CARRIL. Calçada restringida (Obres)",
+      "descripcion": "C-55 | SANT VICENÇ DE CASTELLET | Sentit Ambdós sentits cap a HORARI NOCTURN | Punt km. 20.8-22.1 | 15:15",
       "estado": "amarillo"
     },
     {
@@ -316,14 +304,14 @@
     },
     {
       "via": "C-62",
-      "titulo": "MILLORA DE TRAÇAT. Calçada restringida (Obres)",
-      "descripcion": "C-62 | SAGÀS | Sentit Ambdós sentits | Punt km. 25-27 | 16:44",
+      "titulo": "ESTABILITZACIÓ DE TALÚS. Calçada restringida (Obres)",
+      "descripcion": "C-62 | SANTA MARIA DE MERLÈS | Sentit Ambdós sentits | Punt km. 23-26.1 | 10:48",
       "estado": "amarillo"
     },
     {
       "via": "C-62",
-      "titulo": "ESTABILITZACIÓ DE TALÚS. Calçada restringida (Obres)",
-      "descripcion": "C-62 | SANTA MARIA DE MERLÈS | Sentit Ambdós sentits | Punt km. 23-26.1 | 10:48",
+      "titulo": "MILLORA DE TRAÇAT. Calçada restringida (Obres)",
+      "descripcion": "C-62 | SAGÀS | Sentit Ambdós sentits | Punt km. 25-27 | 16:44",
       "estado": "amarillo"
     },
     {
@@ -359,7 +347,7 @@
     {
       "via": "LV-5004",
       "titulo": "NEU. Obligatori cadenes (Meteorologia)",
-      "descripcion": "LV-5004 | GUINGUETA D'ÀNEU | Sentit Ambdós sentits | Punt km. 0-7 | 19:27",
+      "descripcion": "LV-5004 | GUINGUETA D'ÀNEU | Sentit Ambdós sentits | Punt km. 0-7 | 21:58",
       "estado": "amarillo"
     },
     {
